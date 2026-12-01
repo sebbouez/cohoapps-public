@@ -1,0 +1,122 @@
+---
+label: Bloc de téléchargement
+description: Bloc listant les options de téléchargement par plateforme pour un produit.
+category: Produits
+icon: ArrowDownload
+body: components
+children: [plateform]
+attributes:
+  title:
+    type: text
+    label: Titre
+    prose: true
+  product-name:
+    type: text
+    label: Nom du produit
+    prose: true
+  languages:
+    type: text
+    label: Langues disponibles
+    help: "Liste des codes de langue séparés par des points-virgules (ex. FR;EN;IT;ES)."
+  downloadcenter-url:
+    type: link
+    label: URL du centre de téléchargement
+  downloadcenter-text:
+    type: text
+    label: Texte du centre de téléchargement
+    default: Coho Download Center
+    prose: true
+  license-url:
+    type: link
+    label: URL de la licence
+  license-text:
+    type: text
+    label: Texte du lien de licence
+    default: License
+    prose: true
+  class:
+    type: text
+    label: Classes CSS
+    advanced: true
+preview:
+  title: "{label}"
+---
+{%- comment -%}
+  <downloadblock productName="Vista" languages="FR;EN" downloadcenter-url="https://…" license-url="about/license.md">
+    <plateform type="windows" text="Windows Store"> … </plateform>
+    <plateform type="linux" text="Linux via APT"> … </plateform>
+  </downloadblock>
+  Sans script, toutes les plateformes s'affichent l'une sous l'autre ; script.js ajoute la liste déroulante
+  et présélectionne la plateforme du visiteur.
+{%- endcomment -%}
+{%- assign product = product_name | default: productname | default: "" -%}
+{%- capture heading -%}{% if title != blank %}{{ title }}{% elsif product != "" %}Download {{ product }}{% else %}Download{% endif %}{%- endcapture -%}
+{%- capture language_names -%}
+{%- assign codes = languages | default: "" | upcase | split: ";" -%}
+{%- for code in codes -%}
+{%- assign c = code | strip -%}
+{%- unless forloop.first %}, {% endunless -%}
+{%- case c -%}
+{%- when "FR" -%}French
+{%- when "EN" -%}English
+{%- when "IT" -%}Italian
+{%- when "ES" -%}Spanish
+{%- when "DE" -%}German
+{%- when "PT" -%}Portuguese
+{%- when "NL" -%}Dutch
+{%- when "PL" -%}Polish
+{%- when "RO" -%}Romanian
+{%- when "RU" -%}Russian
+{%- when "SV" -%}Swedish
+{%- when "DA" -%}Danish
+{%- when "NO" -%}Norwegian
+{%- when "FI" -%}Finnish
+{%- when "HU" -%}Hungarian
+{%- when "EL" -%}Greek
+{%- when "ZH" -%}Chinese
+{%- when "JA" -%}Japanese
+{%- when "KO" -%}Korean
+{%- when "AR" -%}Arabic
+{%- else -%}{{ c }}
+{%- endcase -%}
+{%- endfor -%}
+{%- endcapture -%}
+<div class="doc-download-block my-4{% if class != blank %} {{ class }}{% endif %}" data-download-block>
+    <div class="doc-download-header d-flex align-items-center justify-content-between gap-3 px-3 py-2">
+        <div class="doc-download-header-left d-flex flex-column align-items-start text-start me-auto">
+            <span class="doc-download-title fw-semibold">{{ heading }}</span>
+            {%- if language_names != blank %}
+            <span class="doc-download-languages small text-muted">Available in {{ language_names }}</span>
+            {%- endif %}
+        </div>
+        <div class="dropdown doc-download-dropdown ms-auto flex-shrink-0 text-end d-none" data-download-dropdown>
+            <button class="btn btn-outline-primary btn-sm dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-box-seam" data-download-btn-icon></i>
+                <span data-download-btn-label></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm" data-download-menu></ul>
+        </div>
+    </div>
+    <div class="doc-download-body p-3">
+        {{ body | raw }}
+        <div class="doc-download-pane d-none" data-download-pane data-download-unsupported-pane>
+            <p class="text-muted mb-0">This product is not available on this plateform</p>
+        </div>
+    </div>
+    {%- if downloadcenter_url != blank or license_url != blank %}
+    <div class="doc-download-footer px-3 py-2 small d-flex align-items-center justify-content-between flex-wrap gap-2">
+        {%- if downloadcenter_url != blank %}
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-box-arrow-up-right text-primary"></i>
+            <span>Alternatively, visit <a href="{{ downloadcenter_url | url }}" class="doc-download-dlc-link fw-semibold" target="_blank" rel="noopener noreferrer">{{ downloadcenter_text | default: "Coho Download Center" }}</a></span>
+        </div>
+        {%- endif %}
+        {%- if license_url != blank %}
+        <div class="d-flex align-items-center gap-1{% if downloadcenter_url != blank %} ms-auto{% endif %}">
+            <i class="bi bi-file-earmark-text text-primary"></i>
+            <a href="{{ license_url | url }}" class="doc-download-license-link fw-semibold" target="_blank" rel="noopener noreferrer">{{ license_text | default: "License" }}</a>
+        </div>
+        {%- endif %}
+    </div>
+    {%- endif %}
+</div>
