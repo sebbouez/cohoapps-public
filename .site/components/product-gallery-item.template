@@ -1,6 +1,6 @@
 ---
 label: Capture de galerie
-description: Une capture de la galerie produit : miniature cliquable et vue en grand.
+description: "Une capture de la galerie produit : miniature cliquable et vue en grand."
 category: Produits
 icon: Image
 parent: product-gallery

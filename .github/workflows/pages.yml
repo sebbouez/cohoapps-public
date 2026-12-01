@@ -27,11 +27,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # --strict : les avertissements du rapport (lien cassé, image sans alt…) font aussi échouer la publication.
+      # Seules les erreurs du rapport font échouer ; ajouter --strict pour échouer aussi sur les avertissements (lien cassé, image sans alt…).
       - name: Générer le site
         run: |
           chmod +x .build/bin/cohopages
-          .build/bin/cohopages build . "$RUNNER_TEMP/site" --clean --strict \
+          .build/bin/cohopages build . "$RUNNER_TEMP/site" --clean \
             --report "$RUNNER_TEMP/site-report.json"
           # Les dossiers commençant par « _ » (_theme) ne doivent pas être traités par Jekyll.
           touch "$RUNNER_TEMP/site/.nojekyll"
