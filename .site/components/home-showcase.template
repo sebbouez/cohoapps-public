@@ -1,0 +1,79 @@
+---
+label: Accueil, bande produit
+description: Bande de présentation d'un produit avec une grande capture d'écran sur un panneau coloré.
+category: Produits
+icon: ImageSearch
+body: text
+bodyLabel: Description
+attributes:
+  kicker:
+    type: text
+    label: Surtitre (nom du produit)
+    required: true
+    prose: true
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  badge:
+    type: text
+    label: Pastille
+    prose: true
+  link-text:
+    type: text
+    label: Lien 1 (texte)
+    prose: true
+  link-url:
+    type: link
+    label: Lien 1 (URL)
+  link2-text:
+    type: text
+    label: Lien 2 (texte)
+    prose: true
+  link2-url:
+    type: link
+    label: Lien 2 (URL)
+  image:
+    type: image
+    label: Capture
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+    advanced: true
+  tone:
+    type: text
+    label: Couleur du panneau (blue, violet, green, gray)
+    default: blue
+    advanced: true
+  id:
+    type: text
+    label: Ancre
+    advanced: true
+preview:
+  layout: banner
+  title: "{title}"
+  text: "{body}"
+  image: "{image}"
+---
+{%- comment -%}
+  <home-showcase kicker="Vista" title="Diagrams that carry your data" link-text="Discover Vista" link-url="vista/index.md"
+                 image="/images/home_vista.png" tone="violet" id="apps"> description </home-showcase>
+{%- endcomment -%}
+<section class="home-band"{% if id != blank %} id="{{ id }}"{% endif %}>
+    <div class="home-kicker">{{ kicker }}{% if badge != blank %} <span class="home-badge">{{ badge }}</span>{% endif %}</div>
+    <h2>{{ title }}</h2>
+    {%- if body != blank %}
+    <p>{{ body | raw }}</p>
+    {%- endif %}
+    <div class="home-links">
+        {%- if link_url != blank %}<a href="{{ link_url | url }}">{{ link_text | default: "Read more" }} →</a>{% endif %}
+        {%- if link2_url != blank %}<a href="{{ link2_url | url }}">{{ link2_text | default: "Read more" }}</a>{% endif %}
+    </div>
+    {%- if image != blank %}
+    <div class="home-panel home-tone-{{ tone | default: "blue" }}">
+        <div class="home-crop"><img src="{{ image | url }}" alt="{{ image_alt | default: title }}"/></div>
+    </div>
+    {%- endif %}
+</section>

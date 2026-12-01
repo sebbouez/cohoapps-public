@@ -1,0 +1,17 @@
+title: Coho Apps
+language: en
+accent: '#0455bf'
+minifyAssets: true
+versionAssets: true
+searchIndex: true
+syntaxHighlighting: true
+includes: true
+sitemap: false
+externalLinksNoReferrer: true
+externalLinksTargetBlank: true
+externalLinksNoFollow: true
+externalLinksHttpUpgrade: ignore
+imagesLazyLoading: true
+imagesAsyncDecoding: false
+imagesAlt: warn
+remote: https://coho-apps.dev

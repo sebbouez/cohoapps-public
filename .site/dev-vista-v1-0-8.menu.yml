@@ -1,0 +1,31 @@
+title: Vista Developers Guide
+items:
+  - title: File specifications
+    items:
+      - page: dev/vista/_v1.0.8/filemodel/index.md
+      - page: dev/vista/_v1.0.8/filemodel/arrowheadtype-enum.md
+      - page: dev/vista/_v1.0.8/filemodel/color-class.md
+      - page: dev/vista/_v1.0.8/filemodel/connectionstyle-enum.md
+      - page: dev/vista/_v1.0.8/filemodel/type-specs.md
+      - page: dev/vista/_v1.0.8/filemodel/page-specs.md
+      - page: dev/vista/_v1.0.8/filemodel/linestyle-enum.md
+      - page: dev/vista/_v1.0.8/filemodel/markertype-enum.md
+      - page: dev/vista/_v1.0.8/filemodel/meta-specs.md
+      - page: dev/vista/_v1.0.8/filemodel/thickness-class.md
+  - title: Formulas specifications
+    items:
+      - page: dev/vista/_v1.0.8/formulas/index.md
+  - title: Scripts & Macros
+    items:
+      - page: dev/vista/_v1.0.8/macros/index.md
+      - page: dev/vista/_v1.0.8/macros/module-console.md
+      - page: dev/vista/_v1.0.8/macros/module-document.md
+      - page: dev/vista/_v1.0.8/macros/module-http.md
+      - page: dev/vista/_v1.0.8/macros/interface-httpresponse.md
+      - page: dev/vista/_v1.0.8/macros/module-perf.md
+      - page: dev/vista/_v1.0.8/macros/interface-selection.md
+      - page: dev/vista/_v1.0.8/macros/interface-shape.md
+      - page: dev/vista/_v1.0.8/macros/module-ui.md
+  - title: Query language
+    items:
+      - page: dev/vista/_v1.0.8/queries/index.md

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="380"
+   height="240"
+   viewBox="0 0 380.00 240.00"
+   enable-background="new 0 0 380.00 240.00"
+   xml:space="preserve"
+   id="svg6423"
+   sodipodi:docname="vista-markers.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs6427" /><sodipodi:namedview
+   id="namedview6425"
+   pagecolor="#ffffff"
+   bordercolor="#cccccc"
+   borderopacity="1"
+   inkscape:showpageshadow="0"
+   inkscape:pageopacity="1"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="4.1"
+   inkscape:cx="175.4878"
+   inkscape:cy="120.12195"
+   inkscape:window-width="3392"
+   inkscape:window-height="1347"
+   inkscape:window-x="0"
+   inkscape:window-y="0"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="g6421" />
+	<!-- Background bleu clair -->
+	<rect
+   x="0"
+   y="0"
+   fill="#EBF3FB"
+   fill-opacity="1"
+   stroke-width="0.2"
+   stroke-linejoin="round"
+   width="380"
+   height="240"
+   id="rect6328" />
+
+	<!-- Conteneur diagramme de flux avec Markers -->
+	<g
+   transform="translate(35, 24)"
+   id="g6421">
+		<!-- Fond canvas diagramme -->
+		<rect
+   x="0"
+   y="0"
+   width="310"
+   height="192"
+   rx="8"
+   fill="#FFFFFF"
+   stroke="#B9D7F5"
+   stroke-width="1.2"
+   filter="drop-shadow(0px 3px 6px rgba(0,0,0,0.10))"
+   id="rect6330" />
+
+		<!-- Grille d'arrière-plan -->
+		<defs
+   id="defs6335">
+			<pattern
+   id="grid-markers"
+   width="20"
+   height="20"
+   patternUnits="userSpaceOnUse">
+				<path
+   d="M 20 0 L 0 0 0 20"
+   fill="none"
+   stroke="#F1F5F9"
+   stroke-width="1"
+   id="path6332" />
+			</pattern>
+		</defs>
+		<rect
+   x="1"
+   y="1"
+   width="308"
+   height="190"
+   rx="7"
+   fill="url(#grid-markers)"
+   id="rect6337" />
+
+		<!-- Lignes de flux / connecteurs reliant les étapes 1 -> 2 -> 3 -->
+		<path
+   d="M 66,74 L 114,74"
+   fill="none"
+   stroke="#0078D4"
+   stroke-width="2.2"
+   stroke-linecap="round"
+   id="path6339" />
+		<polygon
+   points="114,70 122,74 114,78"
+   fill="#0078D4"
+   id="polygon6341" />
+
+		<path
+   d="M 194,74 L 238,74 L 238,124"
+   fill="none"
+   stroke="#0078D4"
+   stroke-width="2.2"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   id="path6343" />
+		<polygon
+   points="234,124 238,132 242,124"
+   fill="#0078D4"
+   id="polygon6345" />
+
+		
+		
+
+		<!-- ÉTAPE 1 : Shape & Pastille de couleur Marker 1 -->
+		<g
+   transform="translate(18, 52)"
+   id="g6365">
+			<!-- Boîte shape de l'étape 1 -->
+			<rect
+   x="0"
+   y="0"
+   width="76"
+   height="46"
+   rx="6"
+   fill="#F8FAFC"
+   stroke="#0078D4"
+   stroke-width="1.5"
+   id="rect6351" />
+			<text
+   x="38"
+   y="24"
+   fill="#1E293B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6353">Input Data</text>
+			<text
+   x="38"
+   y="36"
+   fill="#64748B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="7.5"
+   text-anchor="middle"
+   id="text6355">Collection</text>
+
+			<!-- Pastille Marker 1 (Bleu vif) en superposition badge -->
+			<g
+   transform="translate(-8, -8)"
+   id="g6363">
+				<circle
+   cx="12"
+   cy="12"
+   r="13"
+   fill="#FFFFFF"
+   id="circle6357" />
+				<circle
+   cx="12"
+   cy="12"
+   r="11"
+   fill="#0078D4"
+   filter="drop-shadow(0px 2px 4px rgba(0,120,212,0.35))"
+   id="circle6359" />
+				<text
+   x="12"
+   y="16.5"
+   fill="#FFFFFF"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="12"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6361">1</text>
+			</g>
+		</g>
+
+		<!-- ÉTAPE 2 : Shape & Pastille de couleur Marker 2 -->
+		<g
+   transform="translate(126, 52)"
+   id="g6381">
+			<!-- Boîte shape de l'étape 2 -->
+			<rect
+   x="0"
+   y="0"
+   width="76"
+   height="46"
+   rx="6"
+   fill="#F8FAFC"
+   stroke="#107C41"
+   stroke-width="1.5"
+   id="rect6367" />
+			<text
+   x="38"
+   y="24"
+   fill="#1E293B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6369">Processing</text>
+			<text
+   x="38"
+   y="36"
+   fill="#64748B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="7.5"
+   text-anchor="middle"
+   id="text6371">Validation</text>
+
+			<!-- Pastille Marker 2 (Vert vif) -->
+			<g
+   transform="translate(-8, -8)"
+   id="g6379">
+				<circle
+   cx="12"
+   cy="12"
+   r="13"
+   fill="#FFFFFF"
+   id="circle6373" />
+				<circle
+   cx="12"
+   cy="12"
+   r="11"
+   fill="#107C41"
+   filter="drop-shadow(0px 2px 4px rgba(16,124,65,0.35))"
+   id="circle6375" />
+				<text
+   x="12"
+   y="16.5"
+   fill="#FFFFFF"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="12"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6377">2</text>
+			</g>
+		</g>
+
+		<!-- ÉTAPE 3 : Shape & Pastille de couleur Marker 3 -->
+		<g
+   transform="translate(200, 124)"
+   id="g6397">
+			<!-- Boîte shape de l'étape 3 -->
+			<rect
+   x="0"
+   y="0"
+   width="76"
+   height="46"
+   rx="6"
+   fill="#F8FAFC"
+   stroke="#D83B01"
+   stroke-width="1.5"
+   id="rect6383" />
+			<text
+   x="38"
+   y="24"
+   fill="#1E293B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6385">Decision</text>
+			<text
+   x="38"
+   y="36"
+   fill="#64748B"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="7.5"
+   text-anchor="middle"
+   id="text6387">Branching</text>
+
+			<!-- Pastille Marker 3 (Orange / Ambre) -->
+			<g
+   transform="translate(-8, -8)"
+   id="g6395">
+				<circle
+   cx="12"
+   cy="12"
+   r="13"
+   fill="#FFFFFF"
+   id="circle6389" />
+				<circle
+   cx="12"
+   cy="12"
+   r="11"
+   fill="#D83B01"
+   filter="drop-shadow(0px 2px 4px rgba(216,59,1,0.35))"
+   id="circle6391" />
+				<text
+   x="12"
+   y="16.5"
+   fill="#FFFFFF"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="12"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text6393">3</text>
+			</g>
+		</g>
+
+		<!-- Palette / Légende des markers en bas à gauche -->
+		
+	</g>
+</svg>

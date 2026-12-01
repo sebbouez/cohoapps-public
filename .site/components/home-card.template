@@ -1,0 +1,112 @@
+---
+label: Accueil, carte produit Maison
+description: Grande carte produit illustrée avec points clés et liens, conçue pour une grille à deux colonnes.
+category: Produits
+icon: CardUi
+parent: home-section
+body: text
+bodyLabel: Description
+attributes:
+  kicker:
+    type: text
+    label: Nom du produit
+    required: true
+    prose: true
+  badge:
+    type: text
+    label: Pastille (ex. Money 2003 spirit, Zune-era spirit)
+    prose: true
+  title:
+    type: text
+    label: Titre d'accroche
+    required: true
+    prose: true
+  image:
+    type: image
+    label: Illustration du produit
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+    advanced: true
+  tone:
+    type: enum
+    label: Couleur d'accent (green, zunie, blue, violet)
+    options: [green, zunie, blue, violet]
+    default: green
+  highlights:
+    type: text
+    label: Points clés (séparés par des points-virgules)
+    prose: true
+  link-text:
+    type: text
+    label: Bouton principal (texte)
+    default: Discover
+    prose: true
+  link-url:
+    type: link
+    label: Bouton principal (URL)
+  link2-text:
+    type: text
+    label: Lien secondaire (texte)
+    prose: true
+  link2-url:
+    type: link
+    label: Lien secondaire (URL)
+preview:
+  layout: card
+  title: "{kicker} — {title}"
+  text: "{body}"
+  image: "{image}"
+---
+{%- comment -%}
+  Carte produit grand format pour l'univers Maison (Finko, Zunie), placée dans une grille cols="2".
+{%- endcomment -%}
+{%- assign feature_list = highlights | default: "" | split: ";" -%}
+<div class="col-12 col-lg-6 d-flex">
+    <article class="home-lifestyle-card home-accent-{{ tone | default: 'green' }} d-flex flex-column w-100">
+        {%- if image != blank %}
+        <div class="home-lifestyle-art">
+            <img src="{{ image | url }}" alt="{{ image_alt | default: kicker }}" class="home-lifestyle-art-img" loading="lazy"/>
+        </div>
+        {%- endif %}
+
+        <div class="home-lifestyle-body d-flex flex-column flex-grow-1">
+            <div class="home-product-meta mb-2">
+                <span class="home-product-name">{{ kicker }}</span>
+                {%- if badge != blank %}
+                <span class="home-pill-badge">{{ badge }}</span>
+                {%- endif %}
+            </div>
+
+            <h3 class="home-lifestyle-heading">{{ title }}</h3>
+
+            {%- if body != blank %}
+            <p class="home-lifestyle-desc">{{ body | raw }}</p>
+            {%- endif %}
+
+            {%- if highlights != blank %}
+            <ul class="home-feature-grid list-unstyled">
+                {%- for item in feature_list -%}
+                {%- assign h = item | strip -%}
+                {%- if h != blank %}
+                <li><i class="bi bi-chevron-right" aria-hidden="true"></i><span>{{ h }}</span></li>
+                {%- endif -%}
+                {%- endfor -%}
+            </ul>
+            {%- endif %}
+
+            <div class="home-lifestyle-footer mt-auto pt-3">
+                {%- if link_url != blank %}
+                <a href="{{ link_url | url }}" class="home-card-cta">
+                    <span>{{ link_text | default: "Discover" }}</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+                {%- endif %}
+                {%- if link2_url != blank %}
+                <a href="{{ link2_url | url }}" class="home-card-secondary-link">{{ link2_text }}</a>
+                {%- endif %}
+            </div>
+        </div>
+    </article>
+</div>

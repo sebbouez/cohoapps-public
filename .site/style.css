@@ -1,0 +1,3969 @@
+/* =========================================================
+   Coho Apps — thème du site (PowerDocs Pages)
+   Feuilles de Coho.Docs réunies, dans leur ordre de chargement :
+   1. coloration du code   2. thème clair   3. thème sombre
+   4. structure            5. cartes produits   6. ajouts pour PowerDocs Pages
+   ========================================================= */
+
+
+/* #########################################################
+   1. Coloration du code (Prism, thème VS Code)
+   ######################################################### */
+
+pre[class*="language-"],
+code[class*="language-"] {
+    color: #d4d4d4;
+    font-size: 13px;
+    text-shadow: none;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    line-height: 1.5;
+    -moz-tab-size: 4;
+    -o-tab-size: 4;
+    tab-size: 4;
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+}
+
+pre[class*="language-"]::selection,
+code[class*="language-"]::selection,
+pre[class*="language-"] *::selection,
+code[class*="language-"] *::selection {
+    text-shadow: none;
+    background: #264F78;
+}
+
+@media print {
+    pre[class*="language-"],
+    code[class*="language-"] {
+        text-shadow: none;
+    }
+}
+
+pre[class*="language-"] {
+    padding: 1em 1.25em;
+    margin: .5em 0;
+    overflow: auto;
+    background: #1e1e1e;
+}
+
+.code-block-wrapper pre[class*="language-"],
+.code-block-wrapper pre {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #1e1e1e !important;
+}
+
+:not(pre) > code[class*="language-"] {
+    padding: .1em .3em;
+    border-radius: .3em;
+    color: #db4c69;
+    background: #1e1e1e;
+}
+
+/*********************************************************
+* Tokens
+*/
+.namespace {
+    opacity: .7;
+}
+
+.token.doctype .token.doctype-tag {
+    color: #569CD6;
+}
+
+.token.doctype .token.name {
+    color: #9cdcfe;
+}
+
+.token.comment,
+.token.prolog {
+    color: #6a9955;
+}
+
+.token.punctuation,
+.language-html .language-css .token.punctuation,
+.language-html .language-javascript .token.punctuation {
+    color: #d4d4d4;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.inserted,
+.token.unit {
+    color: #b5cea8;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.deleted {
+    color: #ce9178;
+}
+
+.language-css .token.string.url {
+    text-decoration: underline;
+}
+
+.token.operator,
+.token.entity {
+    color: #d4d4d4;
+}
+
+.token.operator.arrow {
+    color: #569CD6;
+}
+
+.token.atrule {
+    color: #ce9178;
+}
+
+.token.atrule .token.rule {
+    color: #c586c0;
+}
+
+.token.atrule .token.url {
+    color: #9cdcfe;
+}
+
+.token.atrule .token.url .token.function {
+    color: #dcdcaa;
+}
+
+.token.atrule .token.url .token.punctuation {
+    color: #d4d4d4;
+}
+
+.token.keyword {
+    color: #569CD6;
+}
+
+.token.keyword.module,
+.token.keyword.control-flow {
+    color: #c586c0;
+}
+
+.token.function,
+.token.function .token.maybe-class-name {
+    color: #dcdcaa;
+}
+
+.token.regex {
+    color: #d16969;
+}
+
+.token.important {
+    color: #569cd6;
+}
+
+.token.italic {
+    font-style: italic;
+}
+
+.token.constant {
+    color: #9cdcfe;
+}
+
+.token.class-name,
+.token.maybe-class-name {
+    color: #4ec9b0;
+}
+
+.token.console {
+    color: #9cdcfe;
+}
+
+.token.parameter {
+    color: #9cdcfe;
+}
+
+.token.interpolation {
+    color: #9cdcfe;
+}
+
+.token.punctuation.interpolation-punctuation {
+    color: #569cd6;
+}
+
+.token.boolean {
+    color: #569cd6;
+}
+
+.token.property,
+.token.variable,
+.token.imports .token.maybe-class-name,
+.token.exports .token.maybe-class-name {
+    color: #9cdcfe;
+}
+
+.token.selector {
+    color: #d7ba7d;
+}
+
+.token.escape {
+    color: #d7ba7d;
+}
+
+.token.tag {
+    color: #569cd6;
+}
+
+.token.tag .token.punctuation {
+    color: #808080;
+}
+
+.token.cdata {
+    color: #808080;
+}
+
+.token.attr-name {
+    color: #9cdcfe;
+}
+
+.token.attr-value,
+.token.attr-value .token.punctuation {
+    color: #ce9178;
+}
+
+.token.attr-value .token.punctuation.attr-equals {
+    color: #d4d4d4;
+}
+
+.token.entity {
+    color: #569cd6;
+}
+
+.token.namespace {
+    color: #4ec9b0;
+}
+
+/*********************************************************
+* Language Specific
+*/
+
+pre[class*="language-javascript"],
+code[class*="language-javascript"],
+pre[class*="language-jsx"],
+code[class*="language-jsx"],
+pre[class*="language-typescript"],
+code[class*="language-typescript"],
+pre[class*="language-tsx"],
+code[class*="language-tsx"] {
+    color: #9cdcfe;
+}
+
+pre[class*="language-css"],
+code[class*="language-css"] {
+    color: #ce9178;
+}
+
+pre[class*="language-html"],
+code[class*="language-html"] {
+    color: #d4d4d4;
+}
+
+.language-regex .token.anchor {
+    color: #dcdcaa;
+}
+
+.language-html .token.punctuation {
+    color: #808080;
+}
+
+/*********************************************************
+* Line highlighting
+*/
+pre[class*="language-"] > code[class*="language-"] {
+    position: relative;
+    z-index: 1;
+}
+
+.line-highlight.line-highlight {
+    background: #f7ebc6;
+    box-shadow: inset 5px 0 0 #f7d87c;
+    z-index: 0;
+}
+
+/* #########################################################
+   2. Thème clair
+   ######################################################### */
+
+/* =========================================================
+   Coho Documentation — Thème Clair
+   Variables de marque et surcharges Bootstrap pour le mode clair.
+   ========================================================= */
+
+:root,
+[data-bs-theme=light] {
+    /* --- Palette de marque Coho --- */
+    --coho-primary: #0455BF;
+    --coho-primary-dark: #004085;
+    --coho-primary-light: #edf3fd;
+    --coho-primary-rgb: 4, 85, 191;
+
+    /* --- Couleurs de texte --- */
+    --coho-text: #2c2c2c;
+    --coho-muted: #6c757d;
+
+    /* --- Surfaces et fonds --- */
+    --coho-bg: #fff;
+    --coho-surface: #ffffff;
+    --coho-header: #f1f3f5;
+
+    /* --- Bordures --- */
+    --coho-border: #e0e0e0;
+
+    /* --- Interactions --- */
+    --coho-hover: #f1f3f5;
+    --coho-active: #e2e6ea;
+    --coho-focus-shadow: 0 0 0 3px rgba(33, 105, 235, 0.35);
+
+    /* --- Rayons et ombres --- */
+    --coho-radius: 6px;
+    --coho-radius-l: 8px;
+    --coho-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --coho-shadow-hover: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.14);
+
+    /* --- Navbar --- */
+    --coho-navbar-bg: rgba(240, 240, 240, .5);
+    --coho-navbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+
+    /* --- Tableaux --- */
+    --coho-table-th-bg: #f2f2f4;
+    --coho-table-row-hover: #fafbfc;
+
+    /* --- Code inline --- */
+    --coho-code-bg: #f2f2f4;
+    --coho-code-color: #242424;
+    --coho-code-border: transparent;
+
+    /* --- Blocs de code (toujours sombres) --- */
+    --coho-code-block-bg: #1e1e1e;
+
+    /* --- Blockquotes --- */
+    --coho-blockquote-bg: #f8f9fa;
+
+    /* --- Recherche --- */
+    --coho-search-separator: #f0f0f0;
+    --coho-search-hover-bg: var(--coho-primary-light);
+
+    /* --- Onglets --- */
+    --coho-tab-active-color: var(--coho-primary);
+    --coho-tab-active-border: var(--coho-primary);
+    --coho-tab-hover-border: rgba(33, 105, 235, 0.4);
+
+    /* --- Cartes produit --- */
+    --coho-card-title-color: var(--coho-text);
+    --coho-card-hover-border: var(--coho-border);
+    --coho-hero-card-bg: #edf4fe;
+    --coho-hero-card-border: #d0e1fd;
+
+    /* --- Navigation latérale --- */
+    --coho-nav-hover-accent: var(--coho-primary);
+
+    /* --- Alertes : danger / important / caution --- */
+    --coho-alert-danger-bg: #fff2f0;
+    --coho-alert-danger-border: #ffccc7;
+    --coho-alert-danger-bar: #ff4d4f;
+    --coho-alert-danger-title: #cf1322;
+
+    /* --- Alertes : tip / warning --- */
+    --coho-alert-warn-bg: #fffbe6;
+    --coho-alert-warn-border: #ffe58f;
+    --coho-alert-warn-bar: #faad14;
+    --coho-alert-warn-title: #ad6800;
+
+    /* --- Alertes : note / info --- */
+    --coho-alert-note-bg: #f4f5f7;
+    --coho-alert-note-border: #dee2e6;
+    --coho-alert-note-bar: #6c757d;
+    --coho-alert-note-title: #495057;
+
+    /* --- Alertes : IA (iacontent) --- */
+    --coho-alert-ai-bg: #f3e8ff;
+    --coho-alert-ai-border: #d8b4fe;
+    --coho-alert-ai-bar: #9333ea;
+    --coho-alert-ai-title: #6b21a8;
+
+    /* --- Badges OS --- */
+    --coho-badge-bg: #f8f9fa;
+    --coho-badge-win-bg: #edf4ff;
+    --coho-badge-win-border: #c4dcfe;
+    --coho-badge-win-color: #004085;
+    --coho-badge-win-icon: #0078d4;
+    --coho-badge-linux-bg: #fff2eb;
+    --coho-badge-linux-border: #fed7c3;
+    --coho-badge-linux-color: #9c3b00;
+    --coho-badge-linux-icon: #e95420;
+    --coho-badge-macos-bg: #f2f2f7;
+    --coho-badge-macos-border: #d8d8e0;
+    --coho-badge-macos-color: #3a3a3c;
+    --coho-badge-macos-icon: #1d1d1f;
+
+    /* --- Pied de page --- */
+    --coho-footer-bg: #f8f9fa;
+    --coho-footer-text: #6c757d;
+    --coho-footer-text-hover: #2c2c2c;
+
+    /* --- Sélecteur de thème --- */
+    --coho-switcher-active-bg: var(--coho-primary-light);
+    --coho-switcher-active-color: var(--coho-primary);
+
+    /* --- Surcharges Bootstrap --- */
+    --bs-primary: var(--coho-primary) !important;
+    --bs-primary-rgb: var(--coho-primary-rgb) !important;
+    --bs-link-color: var(--coho-primary) !important;
+    --bs-link-hover-color: var(--coho-primary-dark) !important;
+    --bs-primary-text-emphasis: var(--coho-primary-dark) !important;
+    --bs-primary-bg-subtle: var(--coho-primary-light) !important;
+    --bs-primary-border-subtle: #c4dcfe !important;
+    --bs-navbar-active-color: var(--coho-primary) !important;
+    --bs-dropdown-link-active-bg: var(--coho-primary) !important;
+}
+
+/* --- Surcharges des boutons Bootstrap --- */
+.btn-primary {
+    --bs-btn-bg: var(--coho-primary) !important;
+    --bs-btn-border-color: var(--coho-primary) !important;
+    --bs-btn-hover-bg: var(--coho-primary-dark) !important;
+    --bs-btn-hover-border-color: var(--coho-primary-dark) !important;
+    --bs-btn-focus-shadow-rgb: var(--coho-primary-rgb) !important;
+    --bs-btn-active-bg: var(--coho-primary-dark) !important;
+    --bs-btn-active-border-color: var(--coho-primary-dark) !important;
+    --bs-btn-disabled-bg: var(--coho-primary) !important;
+    --bs-btn-disabled-border-color: var(--coho-primary) !important;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--coho-primary) !important;
+    --bs-btn-border-color: var(--coho-primary) !important;
+    --bs-btn-hover-bg: var(--coho-primary) !important;
+    --bs-btn-hover-border-color: var(--coho-primary) !important;
+    --bs-btn-focus-shadow-rgb: var(--coho-primary-rgb) !important;
+    --bs-btn-active-bg: var(--coho-primary) !important;
+    --bs-btn-active-border-color: var(--coho-primary) !important;
+    --bs-btn-disabled-color: var(--coho-primary) !important;
+    --bs-btn-disabled-border-color: var(--coho-primary) !important;
+}
+
+
+/* #########################################################
+   3. Thème sombre
+   ######################################################### */
+
+/* =========================================================
+   Coho Documentation — Thème Sombre (Nuances de Gris)
+   Variables de marque et surcharges Bootstrap pour le mode sombre.
+   ========================================================= */
+
+[data-bs-theme="dark"] {
+    /* --- Palette de marque Coho (sombre) --- */
+    --coho-primary: #3b82f6;
+    --coho-primary-dark: #1d4ed8;
+    --coho-primary-light: rgba(59, 130, 246, 0.15);
+    --coho-primary-rgb: 59, 130, 246;
+
+    /* --- Couleurs de texte neutres --- */
+    --coho-text: #e0e0e0;
+    --coho-muted: #9e9e9e;
+
+    /* --- Surfaces et fonds en nuances de gris --- */
+    --coho-bg: #1f1f1f;
+    --coho-surface: #292929;
+    --coho-header: #292929;
+
+    /* --- Bordures neutres --- */
+    --coho-border: #333333;
+
+    /* --- Interactions --- */
+    --coho-hover: rgba(255, 255, 255, 0.07);
+    --coho-active: rgba(255, 255, 255, 0.12);
+    --coho-focus-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+
+    /* --- Ombres neutres --- */
+    --coho-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --coho-shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.65);
+
+    /* --- Navbar (effet verre dépoli sur base grise) --- */
+    --coho-navbar-bg: rgba(31, 31, 31, 0.85);
+    --coho-navbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+
+    /* --- Tableaux --- */
+    --coho-table-th-bg: #1f1f1f;
+    --coho-table-row-hover: #333333;
+
+    /* --- Code inline --- */
+    --coho-code-bg: #292929;
+    --coho-code-color: #d4d4d4;
+    --coho-code-border: #333333;
+
+    /* --- Blocs de code (fond sombre unifié) --- */
+    --coho-code-block-bg: #1f1f1f;
+
+    /* --- Blockquotes --- */
+    --coho-blockquote-bg: #292929;
+
+    /* --- Recherche --- */
+    --coho-search-separator: #333333;
+    --coho-search-hover-bg: #333333;
+
+    /* --- Onglets --- */
+    --coho-tab-active-color: #60a5fa;
+    --coho-tab-active-border: #3b82f6;
+    --coho-tab-hover-border: rgba(59, 130, 246, 0.4);
+
+    /* --- Cartes produit --- */
+    --coho-card-title-color: #ffffff;
+    --coho-card-hover-border: var(--coho-primary);
+    --coho-hero-card-bg: #292929;
+    --coho-hero-card-border: #333333;
+
+    /* --- Navigation latérale --- */
+    --coho-nav-hover-accent: var(--coho-muted);
+
+    /* --- Alertes : danger / important / caution --- */
+    --coho-alert-danger-bg: rgba(239, 68, 68, 0.12);
+    --coho-alert-danger-border: rgba(239, 68, 68, 0.35);
+    --coho-alert-danger-bar: #ef4444;
+    --coho-alert-danger-title: #f87171;
+
+    /* --- Alertes : tip / warning --- */
+    --coho-alert-warn-bg: rgba(245, 158, 11, 0.12);
+    --coho-alert-warn-border: rgba(245, 158, 11, 0.35);
+    --coho-alert-warn-bar: #f59e0b;
+    --coho-alert-warn-title: #fbbf24;
+
+    /* --- Alertes : note / info (nuances neutres) --- */
+    --coho-alert-note-bg: rgba(255, 255, 255, 0.04);
+    --coho-alert-note-border: #333333;
+    --coho-alert-note-bar: #888888;
+    --coho-alert-note-title: #e0e0e0;
+
+    /* --- Alertes : IA (iacontent) --- */
+    --coho-alert-ai-bg: rgba(147, 51, 234, 0.15);
+    --coho-alert-ai-border: rgba(168, 85, 247, 0.35);
+    --coho-alert-ai-bar: #a855f7;
+    --coho-alert-ai-title: #e9d5ff;
+
+    /* --- Badges OS --- */
+    --coho-badge-bg: #292929;
+    --coho-badge-win-bg: rgba(59, 130, 246, 0.15);
+    --coho-badge-win-border: rgba(59, 130, 246, 0.35);
+    --coho-badge-win-color: #93c5fd;
+    --coho-badge-win-icon: #93c5fd;
+    --coho-badge-linux-bg: rgba(249, 115, 22, 0.15);
+    --coho-badge-linux-border: rgba(249, 115, 22, 0.35);
+    --coho-badge-linux-color: #fdba74;
+    --coho-badge-linux-icon: #fdba74;
+    --coho-badge-macos-bg: rgba(161, 161, 170, 0.15);
+    --coho-badge-macos-border: rgba(161, 161, 170, 0.35);
+    --coho-badge-macos-color: #d4d4d8;
+    --coho-badge-macos-icon: #d4d4d8;
+
+    /* --- Pied de page --- */
+    --coho-footer-bg: #1f1f1f;
+    --coho-footer-text: #9e9e9e;
+    --coho-footer-text-hover: #ffffff;
+
+    /* --- Sélecteur de thème --- */
+    --coho-switcher-active-bg: #333333;
+    --coho-switcher-active-color: #ffffff;
+
+    /* --- Surcharges Bootstrap --- */
+    --bs-primary: var(--coho-primary) !important;
+    --bs-primary-rgb: var(--coho-primary-rgb) !important;
+    --bs-link-color: var(--coho-primary) !important;
+    --bs-link-hover-color: #60a5fa !important;
+    --bs-primary-text-emphasis: #93c5fd !important;
+    --bs-primary-bg-subtle: var(--coho-primary-light) !important;
+    --bs-primary-border-subtle: rgba(59, 130, 246, 0.3) !important;
+    --bs-navbar-active-color: var(--coho-primary) !important;
+    --bs-dropdown-link-active-bg: var(--coho-primary) !important;
+}
+
+
+/* #########################################################
+   4. Structure
+   ######################################################### */
+
+/* =========================================================
+   Coho Documentation — Styles structurels
+   Ce fichier ne contient aucune couleur en dur.
+   Les couleurs sont définies dans theme-light.css et theme-dark.css.
+   ========================================================= */
+
+/* --- Base --- */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--coho-bg);
+    color: var(--coho-text);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navbar Coho --- */
+.coho-navbar {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--coho-border);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    backdrop-filter: blur(10px) saturate(180%);
+    background-color: var(--coho-navbar-bg);
+    box-shadow: var(--coho-navbar-shadow);
+}
+
+.coho-navbar .navbar-brand {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.coho-navbar .navbar-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--coho-text);
+}
+
+.coho-navbar .nav-link {
+    color: var(--coho-text);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.coho-navbar .nav-link:hover {
+    color: var(--coho-primary);
+}
+
+.coho-navbar .nav-link.active {
+    color: var(--coho-primary);
+    font-weight: 600;
+}
+
+.coho-navbar .btn-outline-light {
+    font-size: 1rem;
+    padding: 0.3rem 0.75rem;
+    border-color: var(--coho-border);
+    color: var(--coho-text);
+    transition: all 0.2s ease;
+}
+
+.coho-navbar .btn-outline-light:hover {
+    background-color: var(--coho-hover);
+    border-color: var(--coho-border);
+    color: var(--coho-text);
+}
+
+/* --- Recherche rapide --- */
+.search-box {
+    width: 220px;
+}
+
+.search-box input {
+    background: var(--coho-bg);
+    border: 1px solid var(--coho-border);
+    color: var(--coho-text);
+    border-radius: var(--coho-radius);
+    padding-left: 0.85rem;
+    font-size: 1rem;
+}
+
+.search-box input::placeholder {
+    color: var(--coho-muted);
+}
+
+.search-box input:focus {
+    background: var(--coho-bg);
+    color: var(--coho-text);
+    border-color: var(--coho-border);
+    box-shadow: var(--coho-focus-shadow);
+}
+
+.search-results-dropdown {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    right: 0;
+    width: 320px;
+    background: var(--coho-surface);
+    border-radius: var(--coho-radius);
+    border: 1px solid var(--coho-border);
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 1050;
+}
+
+.search-result-item {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--coho-search-separator);
+    color: var(--coho-text);
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.search-result-item:hover {
+    background-color: var(--coho-search-hover-bg);
+    color: var(--coho-primary);
+}
+
+.search-result-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-result-category {
+    font-size: 0.72rem;
+    color: var(--coho-muted);
+}
+
+.search-result-desc {
+    font-size: 0.78rem;
+    color: var(--coho-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Largeur globale élargie --- */
+.container-xl, .container-xxl {
+    max-width: 1600px !important;
+    width: 96%;
+}
+
+/* --- Contenu principal --- */
+.main-content {
+    flex: 1;
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+}
+
+/* --- Sidebar Navigation (TOC) sans ombre ni bordure --- */
+.doc-sidebar {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.5rem 1rem 1rem 0;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+}
+
+.doc-sidebar-title {
+    font-size: 1rem;
+    color: var(--coho-text);
+    font-weight: 600;
+}
+
+.doc-nav-header {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--coho-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+    padding-left: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.doc-version-switcher {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--coho-border);
+    margin-bottom: 1rem;
+}
+
+.doc-version-select {
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: var(--coho-radius);
+    border-color: var(--coho-border);
+    background-color: var(--coho-surface);
+    color: var(--coho-text);
+}
+
+.doc-version-select:focus {
+    border-color: var(--coho-primary);
+    box-shadow: 0 0 0 3px var(--coho-primary-light);
+}
+
+/* --- Arborescence dépliable pour les sous-dossiers --- */
+.doc-tree-toggle {
+    background: transparent;
+    border: none;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--coho-text);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    user-select: none;
+}
+
+.doc-tree-toggle:hover {
+    background-color: var(--coho-hover);
+    color: var(--coho-text);
+}
+
+.doc-tree-toggle .doc-tree-chevron {
+    font-size: 0.72rem;
+    transition: transform 0.2s ease;
+    color: var(--coho-muted);
+    flex-shrink: 0;
+}
+
+.doc-tree-toggle[aria-expanded="true"] .doc-tree-chevron {
+    transform: rotate(90deg);
+}
+
+.doc-nav-sublist {
+    margin-top: 0.15rem;
+    margin-bottom: 0.4rem;
+    border-left: 1px solid var(--coho-border);
+    margin-left: 0.85rem;
+    padding-left: 0.4rem;
+}
+
+.doc-nav-sublist .nav-link {
+    font-size: 0.83rem;
+    padding: 0.25rem 0.55rem;
+}
+
+.doc-nav-list .nav-link {
+    color: var(--coho-text);
+    font-size: 0.88rem;
+    padding: 0.38rem 0.65rem;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+}
+
+.doc-nav-list .nav-link:hover {
+    color: var(--coho-text);
+    background-color: var(--coho-hover);
+}
+
+.doc-nav-list .nav-link.active {
+    color: var(--coho-text);
+    background-color: var(--coho-active);
+    font-weight: 600;
+}
+
+/* --- Zone de contenu principal sans ombre ni bordure --- */
+.doc-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.doc-article-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.25rem 0 2rem 0;
+    min-height: 450px;
+}
+
+.doc-lead-box {
+    background-color: var(--coho-primary-light);
+    border-left: 4px solid var(--coho-primary);
+    padding: 0.85rem 1.1rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.95rem;
+}
+
+.doc-ai-banner {
+    position: relative;
+    background-color: var(--coho-alert-ai-bg);
+    border: 1px solid var(--coho-alert-ai-border);
+    border-left: 4px solid var(--coho-alert-ai-bar);
+    color: var(--coho-alert-ai-title);
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--coho-radius) var(--coho-radius) 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Fil d'Ariane (Breadcrumb) --- */
+.breadcrumb {
+    font-size: 0.85rem;
+    background: none;
+    padding: 0;
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+}
+
+.breadcrumb-item a {
+    color: var(--coho-primary);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb-item.active {
+    color: var(--coho-muted);
+}
+
+/* --- Rendu Markdown Body --- */
+.markdown-body {
+    line-height: 1.7;
+    color: var(--coho-text);
+    font-size: 1rem;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    position: relative;
+}
+
+.markdown-body .heading-anchor {
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    color: var(--coho-muted);
+    font-size: 20px;
+    padding: 0 0.25rem;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    border-radius: 4px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.markdown-body h1:hover .heading-anchor,
+.markdown-body h2:hover .heading-anchor,
+.markdown-body h3:hover .heading-anchor,
+.markdown-body h4:hover .heading-anchor,
+.markdown-body h5:hover .heading-anchor,
+.markdown-body h6:hover .heading-anchor,
+.markdown-body .heading-anchor:focus {
+    opacity: 0.85;
+    visibility: visible;
+}
+
+.markdown-body .heading-anchor:hover {
+    opacity: 1;
+    color: var(--coho-primary);
+}
+
+.markdown-body .heading-anchor.copied {
+    color: #198754 !important;
+    opacity: 1 !important;
+}
+
+.markdown-body h1 {
+    font-size: 2.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+}
+
+.markdown-body h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.35rem;
+}
+
+.markdown-body h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.markdown-body p {
+    margin-bottom: 1.1rem;
+}
+
+.markdown-body ul:not(.nav-tabs), .markdown-body ol {
+    margin-bottom: 1.1rem;
+}
+
+/* --- Limitation des images et médias au contenu central --- */
+.markdown-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 20px;
+}
+
+.markdown-body figure {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.markdown-body figure img {
+    margin: 0 auto 0.5rem auto;
+}
+
+.markdown-body figcaption {
+    font-size: 0.82rem;
+    color: var(--coho-muted);
+    text-align: center;
+}
+
+.markdown-body svg:not(.markdown-alert-title svg) {
+    max-width: 100%;
+    height: auto;
+}
+
+.markdown-body video, .markdown-body iframe {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--coho-radius);
+}
+
+.markdown-body a:not(.btn) {
+    color: var(--coho-primary);
+    text-decoration: none;
+}
+
+.markdown-body a:hover:not(.btn) {
+    text-decoration: underline;
+}
+
+/* --- Tableaux Markdown --- */
+.markdown-body table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-collapse: collapse;
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius);
+    overflow: hidden;
+}
+
+.markdown-body table th {
+    background-color: var(--coho-table-th-bg);
+    color: var(--coho-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 2px solid var(--coho-border);
+}
+
+.markdown-body table td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--coho-border);
+    font-size: 0.9rem;
+}
+
+.markdown-body table tr:hover td {
+    background-color: var(--coho-table-row-hover);
+}
+
+/* --- Blocs de code & Prism --- */
+.markdown-body pre,
+.markdown-body pre code,
+.markdown-body code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+
+.markdown-body pre {
+    background-color: var(--coho-code-block-bg, #1e1e1e) !important;
+    border-radius: var(--coho-radius);
+    padding: 1rem 1.25rem !important;
+    margin-bottom: 1.4rem;
+    overflow-x: auto;
+}
+
+.markdown-body code:not(pre code) {
+    background-color: var(--coho-code-bg);
+    color: var(--coho-code-color);
+    border: 1px solid var(--coho-code-border);
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+}
+
+/* --- Conteneur et barre d'en-tête de bloc de code --- */
+.code-block-wrapper {
+    margin: 1.4rem 0;
+    border-radius: var(--coho-radius, 6px);
+    overflow: hidden;
+    border: 1px solid #333333;
+    background-color: #1e1e1e;
+}
+
+.code-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #252526;
+    border-bottom: 1px solid #333333;
+    padding: 0.38rem 0.85rem;
+    font-size: 0.78rem;
+    color: #9d9d9d;
+    user-select: none;
+}
+
+.code-block-lang {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    text-transform: lowercase;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #9cdcfe;
+}
+
+.code-block-copy-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cccccc;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.15s ease;
+    line-height: 1.4;
+}
+
+.code-block-copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.code-block-copy-btn.copied {
+    color: #4ade80 !important;
+    background-color: rgba(74, 222, 128, 0.12) !important;
+    border-color: rgba(74, 222, 128, 0.3) !important;
+}
+
+.code-block-copy-btn .bi {
+    font-size: 0.85rem;
+}
+
+.code-block-wrapper pre {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: #1e1e1e !important;
+    padding: 1rem 1.25rem !important;
+}
+
+/* --- Blocs d'alertes Markdown [!IMPORTANT], [!TIP], [!NOTE] --- */
+.markdown-body .markdown-alert {
+    position: relative;
+    border-radius: var(--coho-radius);
+    padding: 1rem 1.25rem;
+    margin: 1.4rem 0;
+    border: 1px solid transparent;
+    overflow: hidden;
+}
+
+.markdown-body .markdown-alert::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 5px;
+}
+
+.markdown-body .markdown-alert p:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body .markdown-alert-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+}
+
+.markdown-body .markdown-alert-title svg {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    fill: currentColor;
+}
+
+/* [!IMPORTANT] / [!CAUTION] / [!DANGER] */
+.markdown-body .markdown-alert-important,
+.markdown-body .markdown-alert-caution,
+.markdown-body .markdown-alert-danger {
+    background-color: var(--coho-alert-danger-bg);
+    border-color: var(--coho-alert-danger-border);
+}
+
+.markdown-body .markdown-alert-important::before,
+.markdown-body .markdown-alert-caution::before,
+.markdown-body .markdown-alert-danger::before {
+    background-color: var(--coho-alert-danger-bar);
+}
+
+.markdown-body .markdown-alert-important .markdown-alert-title,
+.markdown-body .markdown-alert-caution .markdown-alert-title,
+.markdown-body .markdown-alert-danger .markdown-alert-title {
+    color: var(--coho-alert-danger-title);
+}
+
+/* [!TIP] / [!WARNING] */
+.markdown-body .markdown-alert-tip,
+.markdown-body .markdown-alert-warning {
+    background-color: var(--coho-alert-warn-bg);
+    border-color: var(--coho-alert-warn-border);
+}
+
+.markdown-body .markdown-alert-tip::before,
+.markdown-body .markdown-alert-warning::before {
+    background-color: var(--coho-alert-warn-bar);
+}
+
+.markdown-body .markdown-alert-tip .markdown-alert-title,
+.markdown-body .markdown-alert-warning .markdown-alert-title {
+    color: var(--coho-alert-warn-title);
+}
+
+/* [!NOTE] / [!INFO] */
+.markdown-body .markdown-alert-note,
+.markdown-body .markdown-alert-info {
+    background-color: var(--coho-alert-note-bg);
+    border-color: var(--coho-alert-note-border);
+}
+
+.markdown-body .markdown-alert-note::before,
+.markdown-body .markdown-alert-info::before {
+    background-color: var(--coho-alert-note-bar);
+}
+
+.markdown-body .markdown-alert-note .markdown-alert-title,
+.markdown-body .markdown-alert-info .markdown-alert-title {
+    color: var(--coho-alert-note-title);
+}
+
+/* --- Citations Markdown génériques (Blockquotes standard) --- */
+.markdown-body blockquote:not(.markdown-alert) {
+    background-color: var(--coho-blockquote-bg);
+    border-left: 4px solid var(--coho-primary);
+    border-radius: 0 var(--coho-radius) var(--coho-radius) 0;
+    padding: 0.85rem 1.25rem;
+    margin: 1.3rem 0;
+    color: var(--coho-text);
+}
+
+/* --- Pied de page --- */
+.coho-footer {
+    background-color: var(--coho-footer-bg);
+    border-top: 1px solid var(--coho-border);
+}
+
+.coho-footer .footer-text {
+    color: var(--coho-footer-text);
+    font-size: 0.82rem;
+}
+
+.coho-footer .footer-link {
+    color: var(--coho-footer-text);
+    font-size: 0.82rem;
+    transition: color 0.15s ease-in-out;
+}
+
+.coho-footer .footer-link:hover {
+    color: var(--coho-footer-text-hover);
+}
+
+/* --- État vide / 404 --- */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--coho-muted);
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    opacity: 0.4;
+}
+
+/* --- Menu Mobile & Tiroir Offcanvas --- */
+.doc-mobile-menu-wrapper {
+    margin-bottom: 1rem;
+}
+
+.doc-mobile-menu-btn {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    color: var(--coho-text);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--coho-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: var(--coho-shadow);
+}
+
+.doc-mobile-menu-btn:hover,
+.doc-mobile-menu-btn:focus {
+    background-color: var(--coho-hover);
+    border-color: var(--coho-primary);
+    color: var(--coho-primary);
+}
+
+@media (min-width: 992px) {
+    .offcanvas-lg .offcanvas-body {
+        display: block !important;
+    }
+}
+
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .doc-sidebar-aside {
+        margin-bottom: 0 !important;
+    }
+
+    .doc-sidebar-offcanvas {
+        background-color: var(--coho-surface) !important;
+        color: var(--coho-text) !important;
+        width: 85vw !important;
+        max-width: 380px !important;
+        border-right: 1px solid var(--coho-border) !important;
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.25) !important;
+        z-index: 1055;
+    }
+
+    .doc-sidebar-offcanvas .offcanvas-header {
+        border-bottom: 1px solid var(--coho-border) !important;
+        padding: 0.85rem 1.25rem;
+        background-color: var(--coho-header);
+    }
+
+    .doc-sidebar-offcanvas .offcanvas-body {
+        padding: 1.25rem;
+        overflow-y: auto;
+        max-height: calc(100vh - 55px);
+    }
+
+    .doc-sidebar-offcanvas .doc-sidebar {
+        position: static;
+        max-height: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .search-box {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    .search-results-dropdown {
+        width: 100%;
+    }
+}
+
+
+/* --- Badges OS (Gélules) --- */
+.os-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--coho-border);
+    border-radius: 2rem;
+    background-color: var(--coho-badge-bg);
+    color: var(--coho-text);
+    letter-spacing: 0.02em;
+}
+
+.os-badge-windows {
+    background-color: var(--coho-badge-win-bg);
+    border-color: var(--coho-badge-win-border);
+    color: var(--coho-badge-win-color);
+}
+
+.os-badge-windows i {
+    color: var(--coho-badge-win-icon);
+}
+
+.os-badge-linux {
+    background-color: var(--coho-badge-linux-bg);
+    border-color: var(--coho-badge-linux-border);
+    color: var(--coho-badge-linux-color);
+}
+
+.os-badge-linux i {
+    color: var(--coho-badge-linux-icon);
+}
+
+.os-badge-macos {
+    background-color: var(--coho-badge-macos-bg);
+    border-color: var(--coho-badge-macos-border);
+    color: var(--coho-badge-macos-color);
+}
+
+.os-badge-macos i {
+    color: var(--coho-badge-macos-icon);
+}
+
+/* --- Bloc de téléchargement multi-plateforme (<downloadblock />) --- */
+.doc-download-block {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-primary);
+    border-radius: var(--coho-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--coho-primary-light);
+}
+
+.doc-download-header {
+    background-color: var(--coho-primary-light);
+    border-bottom: 1px solid var(--coho-primary);
+}
+
+.doc-download-header-icon {
+    font-size: 1.25rem;
+    color: var(--coho-primary);
+}
+
+.doc-download-header-left {
+    min-width: 0;
+}
+
+.doc-download-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--coho-text);
+    line-height: 1.2;
+}
+
+.doc-download-languages {
+    font-size: 0.85rem;
+    color: var(--coho-muted);
+}
+
+.doc-download-dropdown {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.doc-download-dropdown .btn {
+    font-size: 0.85rem;
+    border-color: var(--coho-primary);
+    background-color: var(--coho-surface);
+    color: var(--coho-primary);
+    font-weight: 500;
+}
+
+.doc-download-dropdown .btn:hover,
+.doc-download-dropdown .btn:focus {
+    background-color: var(--coho-primary);
+    border-color: var(--coho-primary);
+    color: #fff;
+}
+
+.doc-download-dropdown .dropdown-menu {
+    min-width: 200px;
+}
+
+.doc-download-dropdown .dropdown-item {
+    font-size: 0.88rem;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+}
+
+.doc-download-dropdown .dropdown-item.active i {
+    color: inherit;
+}
+
+.doc-download-body {
+    font-size: 0.92rem;
+    color: var(--coho-text);
+}
+
+.doc-download-body p:last-of-type {
+    margin-bottom: 0.5rem;
+}
+
+.doc-download-footer {
+    background-color: var(--coho-primary-light);
+    border-top: 1px solid var(--coho-primary);
+    font-size: 0.85rem;
+}
+
+.doc-download-dlc-link,
+.doc-download-license-link {
+    color: var(--coho-primary);
+    text-decoration: none;
+}
+
+.doc-download-dlc-link:hover,
+.doc-download-license-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Menu local de page : On this page sans ombre ni bordure --- */
+.doc-on-this-page {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0.5rem 0 1rem 0.5rem;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+}
+
+.doc-on-this-page-title {
+    font-size: 1rem;
+    font-weight: 600;
+    display: block;
+}
+
+.on-this-page-nav .nav-link {
+    color: var(--coho-muted);
+    font-size: 0.83rem;
+    padding: 0.28rem 0.6rem;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    transition: all 0.15s ease;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.on-this-page-nav .nav-link:hover {
+    color: var(--coho-text);
+    background-color: var(--coho-hover);
+    border-left-color: var(--coho-nav-hover-accent);
+}
+
+.on-this-page-nav .nav-link.active {
+    color: var(--coho-text);
+    border-left-color: var(--coho-primary);
+    font-weight: 600;
+    background-color: var(--coho-active);
+}
+
+.on-this-page-nav .heading-level-3 .nav-link {
+    padding-left: 1.25rem;
+    font-size: 0.78rem;
+}
+
+/* --- Onglets DocFX / Bootstrap Tabs --- */
+.doc-tabs-container {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.doc-nav-tabs {
+    border-bottom: 2px solid var(--coho-border);
+}
+
+.doc-nav-tabs .nav-link {
+    color: var(--coho-muted);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.6rem 1.1rem;
+    border-radius: 0;
+    margin-bottom: -2px;
+    background: transparent;
+    transition: all 0.15s ease;
+}
+
+.doc-nav-tabs .nav-link:hover {
+    color: var(--coho-primary);
+    border-bottom-color: var(--coho-tab-hover-border);
+}
+
+.doc-nav-tabs .nav-link.active {
+    color: var(--coho-tab-active-color);
+    background-color: transparent;
+    border-bottom: 2px solid var(--coho-tab-active-border);
+}
+
+.doc-tab-content {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-top: none;
+    border-radius: 0 0 var(--coho-radius) var(--coho-radius);
+    padding: 1.5rem;
+}
+
+/* --- Sélecteur de thème dans la navbar --- */
+.theme-switcher button {
+    border-radius: var(--coho-radius);
+}
+
+.theme-switcher .dropdown-menu {
+    min-width: 180px;
+    font-size: 1rem;
+}
+
+.theme-switcher .dropdown-item {
+    padding: 0.45rem 0.85rem;
+    cursor: pointer;
+}
+
+.theme-switcher .dropdown-item.active,
+.theme-switcher .dropdown-item:active {
+    background-color: var(--coho-primary) !important;
+    color: white;
+    font-weight: 600;
+}
+
+.dropdown-menu {
+    min-width: 220px;
+    border-radius: var(--coho-radius-l);
+}
+
+.dropdown-menu .dropdown-item.hover,
+.dropdown-menu .dropdown-item:hover {
+    background-color: var(--coho-primary) !important;
+    color: white;
+}
+
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item:active {
+    background-color: var(--coho-primary) !important;
+    color: white;
+    font-weight: 600;
+}
+
+
+.markdown-body pre, .markdown-body pre code {
+    font-size: 14px !important;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace !important;
+}
+
+/* --- Widget Avis Utilisateur (Feedback) --- */
+.doc-feedback-card {
+    background-color: var(--coho-bg-alt, rgba(125, 125, 125, 0.05));
+    border: 1px solid var(--coho-border);
+    transition: all 0.2s ease-in-out;
+}
+
+.doc-feedback-title {
+    font-size: 0.95rem;
+    color: var(--coho-text);
+}
+
+.doc-feedback-btn {
+    min-width: 75px;
+    font-weight: 500;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.doc-feedback-btn:hover {
+    transform: translateY(-1px);
+}
+
+.doc-feedback-result {
+    font-size: 0.9rem;
+    animation: fadeInFeedback 0.3s ease-in-out;
+}
+
+.doc-feedback-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+@keyframes fadeInFeedback {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Bloc Product Info (<productinfo ... />) --- */
+.doc-product-info {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-left: 4px solid var(--coho-primary) !important;
+    color: var(--coho-text);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.doc-product-info-item {
+    font-size: 0.92rem;
+    color: var(--coho-text);
+}
+
+.doc-product-info-item i {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+/* --- Infobulles et termes avec définitions (*[terme]: def) --- */
+abbr.doc-term {
+    text-decoration: underline dotted var(--coho-primary, #0d6efd);
+    text-underline-offset: 3px;
+    cursor: help;
+    transition: color 0.15s ease;
+}
+
+abbr.doc-term:hover {
+    color: var(--coho-primary, #0d6efd);
+}
+
+/* Personnalisation de l'infobulle Bootstrap pour s'intégrer au design Coho */
+.coho-tooltip .tooltip-inner {
+    background-color: var(--coho-surface, #ffffff);
+    color: var(--coho-text, #1e293b);
+    border: 1px solid var(--coho-border, #e2e8f0);
+    border-radius: var(--coho-radius, 6px);
+    box-shadow: var(--coho-shadow, 0 4px 12px rgba(0, 0, 0, 0.15));
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 320px;
+    text-align: left;
+}
+
+.coho-tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: var(--coho-border, #e2e8f0);
+}
+
+.coho-tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--coho-border, #e2e8f0);
+}
+
+.coho-tooltip.bs-tooltip-start .tooltip-arrow::before {
+    border-left-color: var(--coho-border, #e2e8f0);
+}
+
+.coho-tooltip.bs-tooltip-end .tooltip-arrow::before {
+    border-right-color: var(--coho-border, #e2e8f0);
+}
+
+/* --- Cartes de fonctionnalités (<feature-card ... />) --- */
+.doc-feature-card {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+}
+
+.doc-feature-card:hover {
+    box-shadow: var(--coho-shadow);
+    border-color: var(--coho-primary);
+}
+
+.doc-feature-card-img-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--coho-radius);
+    background-color: var(--coho-primary-light);
+    flex-shrink: 0;
+}
+
+.doc-feature-card-img {
+    max-height: 200px;
+    object-fit: contain;
+    margin: 0 !important;
+    border-radius: 4px !important;
+}
+
+.doc-feature-card-title {
+    color: var(--coho-text);
+    font-size: 1.1rem;
+    line-height: 130%;
+}
+
+.doc-feature-card-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+}
+
+.doc-feature-card-link {
+    font-size: 0.88rem;
+    transition: gap 0.15s ease;
+}
+
+.doc-feature-card-link:hover {
+    text-decoration: underline;
+    gap: 0.4rem !important;
+}
+
+/* #########################################################
+   5. Cartes produits
+   ######################################################### */
+
+/* =========================================================
+   Coho Documentation — Styles dédiés aux Cartes Produits
+   En-tête décoré de 120px + corps de carte avec coho-text
+   ========================================================= */
+
+/* --- Variables de couleur par produit (couple primary / dark) --- */
+:root {
+    /* Vista */
+    --coho-product-vista-primary: #1641A2;
+    --coho-product-vista-dark: #143685;
+
+    /* PowerDocs */
+    --coho-product-powerdocs-primary: #1759c4;
+    --coho-product-powerdocs-dark: #0944a2;
+
+    /* PageFabric */
+    --coho-product-pagefabric-primary: #37b7ef;
+    --coho-product-pagefabric-dark: #0358a7;
+
+    /* Plan */
+    --coho-product-plan-primary: #03878c;
+    --coho-product-plan-dark: #026D71;
+
+    /* Finko */
+    --coho-product-finko-primary: #076F38;
+    --coho-product-finko-dark: #044422;
+
+    /* Dive */
+    --coho-product-dive-primary: #4452A6;
+    --coho-product-dive-dark: #364080;
+}
+
+
+/* --- Cartes produit --- */
+.product-card {
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: 12px;
+    transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    text-decoration: none;
+    display: block;
+    color: var(--coho-text);
+    overflow: hidden;
+    padding: 0.5rem !important;
+}
+
+/* --- Carte Hero Accueil (coho-home-hero-card) --- */
+.coho-home-hero-card {
+    background-color: var(--coho-hero-card-bg, #edf4fe);
+    border: 0 !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+    overflow: hidden;
+    padding: 0.5rem;
+    color: var(--coho-text);
+    transition: border-color 0.25s ease;
+}
+
+.coho-home-hero-card:hover {
+    box-shadow: none !important;
+}
+
+.product-card-content {
+    padding: 1.5rem;
+}
+
+.product-card:hover {
+    box-shadow: var(--coho-shadow-hover);
+    border-color: var(--coho-card-hover-border);
+    color: var(--coho-text);
+    text-decoration: none;
+}
+
+.product-card .card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: .4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--coho-border);
+}
+
+/* --- Illustration carte produit (art_*) --- */
+.product-card-art {
+    width: 100%;
+    height: 200px;
+    border-radius: var(--coho-radius-l, 8px);
+    overflow: hidden;
+    background-color: var(--coho-header);
+    border: 1px solid var(--coho-border);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.product-card-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card-art-img {
+    transform: scale(1.04);
+}
+
+.product-card-header-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.product-card .card-icon i {
+    font-size: 1.5rem;
+    color: var(--coho-primary);
+}
+
+.product-card .card-icon img {
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.product-card .card-body {
+    padding: 1.25rem 1.25rem 1rem;
+}
+
+.product-card .card-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--coho-card-title-color);
+}
+
+.product-card .card-arrow {
+    color: var(--coho-muted);
+    font-size: 1.1rem;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.product-card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--coho-primary);
+}
+
+/* --- En-tête décoré de 120px dans la carte produit --- */
+.product-card-header {
+    height: 180px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    z-index: 1;
+}
+
+.product-card:hover .product-card-header {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Boîtier d'icône avec fond blanc net pour faire ressortir les logos */
+.product-card-header .card-icon {
+    width: 52px;
+    height: 52px;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.product-card-header .card-icon img {
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Titre du produit dans l'en-tête décoré */
+.product-card-header .card-title {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+/* Description du produit (texte avec coho-text) */
+.product-card .product-card-desc {
+    color: var(--coho-text);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    min-height: 70px;
+}
+
+/* =========================================================
+   1. Vista
+   Dégradé angulaire diagonal (135°) + facette diamant
+   ========================================================= */
+.product-card-header.product-card-vista {
+    background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 60%),
+    radial-gradient(circle at 0% 100%, rgba(10, 25, 65, 0.55) 0%, transparent 60%),
+    linear-gradient(135deg, var(--coho-product-vista-primary) 0%, var(--coho-product-vista-dark) 100%);
+}
+
+.product-card-header.product-card-vista::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    right: -45px;
+    bottom: -45px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transform: rotate(35deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   2. PowerDocs
+   Dégradé radial elliptique (215°) + halos circulaires
+   ========================================================= */
+.product-card-header.product-card-powerdocs {
+    background: radial-gradient(ellipse 120% 90% at 85% 95%, rgba(23, 89, 196, 0.8) 0%, transparent 65%),
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.22) 0%, transparent 50%),
+    linear-gradient(215deg, var(--coho-product-powerdocs-primary) 0%, var(--coho-product-powerdocs-dark) 100%);
+}
+
+.product-card-header.product-card-powerdocs::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -30px;
+    top: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 60%, transparent 70%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   3. PageFabric
+   Dégradé oblique (155°) + capsule flottante
+   ========================================================= */
+.product-card-header.product-card-pagefabric {
+    background: radial-gradient(circle at 5% 5%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+    radial-gradient(ellipse 90% 70% at 100% 100%, rgba(3, 88, 167, 0.9) 0%, transparent 70%),
+    linear-gradient(155deg, var(--coho-product-pagefabric-primary) 0%, var(--coho-product-pagefabric-dark) 100%);
+}
+
+.product-card-header.product-card-pagefabric::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 90px;
+    right: -25px;
+    bottom: -15px;
+    border-radius: 45px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transform: rotate(-25deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   4. Plan
+   Dégradé feuille de route (110°) + chevrons / jalons
+   ========================================================= */
+.product-card-header.product-card-plan {
+    background: radial-gradient(circle at 95% 15%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 60%),
+    radial-gradient(circle at 5% 90%, rgba(2, 60, 63, 0.6) 0%, transparent 60%),
+    linear-gradient(110deg, var(--coho-product-plan-primary) 0%, var(--coho-product-plan-dark) 100%);
+}
+
+.product-card-header.product-card-plan::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 100px;
+    right: -30px;
+    top: -15px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transform: skewX(-18deg) rotate(8deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   5. Finko
+   Dégradé émeraude ascendant (165°) + arche organique de croissance
+   ========================================================= */
+.product-card-header.product-card-finko {
+    background: radial-gradient(ellipse 130% 90% at 100% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 50%, transparent 65%),
+    radial-gradient(circle at 0% 100%, rgba(2, 40, 20, 0.65) 0%, transparent 60%),
+    linear-gradient(165deg, var(--coho-product-finko-primary) 0%, var(--coho-product-finko-dark) 100%);
+}
+
+.product-card-header.product-card-finko::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -45px;
+    bottom: -55px;
+    border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   6. Dive
+   Dégradé indigo profond (140°) + disques étagés (bases de données)
+   ========================================================= */
+.product-card-header.product-card-dive {
+    background: radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 60%),
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.18) 0%, transparent 45%),
+    linear-gradient(140deg, var(--coho-product-dive-primary) 0%, var(--coho-product-dive-dark) 100%);
+}
+
+.product-card-header.product-card-dive::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: -35px;
+    top: -35px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transform: rotate(20deg);
+    box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   Support du Mode Sombre (Dark Theme)
+   ========================================================= */
+[data-bs-theme="dark"] .product-card-header {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .product-card:hover .product-card-header {
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Lien d'accès "Read more" stylisé pour les produits */
+.product-read-more {
+    color: var(--coho-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.product-read-more:hover,
+.product-read-more:focus {
+    color: var(--coho-primary);
+    text-decoration: underline;
+}
+
+/* =========================================================
+   Section Fonctionnalités Phares (Showcase à Onglets Verticaux)
+   ========================================================= */
+.coho-feature-nav {
+    width: 100%;
+}
+
+.coho-feature-nav .nav-link {
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    color: var(--coho-text);
+    transition: all 0.2s ease;
+    text-align: left;
+    width: 100%;
+    min-width: 0;
+}
+
+.coho-feature-nav .nav-link:hover {
+    background: var(--coho-hover);
+    border-color: var(--coho-border);
+    color: var(--coho-text);
+}
+
+.coho-feature-nav .nav-link.active {
+    background: var(--coho-primary-light);
+    border-color: var(--coho-primary);
+    color: var(--coho-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature-nav-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--coho-header);
+    color: var(--coho-primary);
+    font-size: 1.15rem;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.coho-feature-nav .nav-link.active .feature-nav-icon {
+    background: var(--coho-primary);
+    color: #ffffff;
+}
+
+.feature-nav-text {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.feature-nav-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--coho-text);
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.coho-feature-nav .nav-link.active .feature-nav-title {
+    color: var(--coho-primary);
+}
+
+.feature-nav-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: var(--coho-muted);
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.feature-nav-arrow {
+    color: var(--coho-muted);
+    opacity: 0.4;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.coho-feature-nav .nav-link:hover .feature-nav-arrow,
+.coho-feature-nav .nav-link.active .feature-nav-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+    color: var(--coho-primary);
+}
+
+.coho-feature-detail-card {
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: 12px;
+    box-shadow: 0 0 0.125rem rgba(0, 0, 0, 0.08), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.06);
+}
+
+.feature-media-wrapper {
+    background: var(--coho-bg);
+    border: 1px solid var(--coho-border) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-media-img {
+    max-height: 380px;
+    object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+    .coho-feature-nav .nav-link {
+        padding: 0.75rem 0.85rem !important;
+        gap: 0.75rem !important;
+    }
+
+    .feature-nav-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .feature-nav-title {
+        font-size: 0.9rem;
+    }
+
+    .feature-nav-subtitle {
+        font-size: 0.78rem;
+    }
+}
+
+
+/* #########################################################
+   6. Ajouts pour PowerDocs Pages
+   ######################################################### */
+
+/* --- Carte d'accueil : image (était un style en ligne) --- */
+.coho-home-hero-card-img {
+    object-fit: cover;
+    max-height: 320px;
+}
+
+/* --- Bloc de téléchargement ---
+   Sans script, chaque plateforme s'affiche sous son intitulé ;
+   script.js ajoute la liste déroulante et n'en montre qu'une. */
+.doc-download-pane + .doc-download-pane {
+    margin-top: 1.25rem;
+}
+
+.doc-download-block.is-enhanced .doc-download-pane-title {
+    display: none;
+}
+
+.doc-download-block.is-enhanced .doc-download-pane + .doc-download-pane {
+    margin-top: 0;
+}
+
+/* --- Onglets verticaux de l'accueil : élément <coho-vertical-tabs> (script.js) ---
+   Tant que le script ne l'a pas pris en charge, chaque onglet est un simple paragraphe. */
+coho-vertical-tabs,
+coho-vertical-tab {
+    display: block;
+}
+
+coho-vertical-tabs:not(.is-enhanced) {
+    max-width: 960px;
+    margin: 0 auto 3rem;
+    padding: 0 0.75rem;
+}
+
+coho-vertical-tabs:not(.is-enhanced) coho-vertical-tab {
+    margin-bottom: 1rem;
+}
+
+coho-vertical-tabs:not(.is-enhanced) coho-vertical-tab::before {
+    content: attr(title);
+    display: block;
+    font-weight: 600;
+}
+
+
+/* Onglets du Markdown (# [Windows](#tab/windows)) : sans script, tous les panneaux restent visibles avec leur titre. */
+.pwp-tabs {
+    margin: 1.25rem 0;
+}
+
+.pwp-tabs:not(.pwp-tabs-ready) .pwp-tablist,
+.pwp-tabs-ready .pwp-tabpanel-title {
+    display: none;
+}
+
+.pwp-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--coho-border);
+}
+
+.pwp-tab {
+    margin-bottom: -1px;
+    padding: .5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--coho-radius) var(--coho-radius) 0 0;
+    background: none;
+    color: var(--coho-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pwp-tab:hover {
+    color: var(--coho-text);
+}
+
+.pwp-tab[aria-selected="true"] {
+    border-color: var(--coho-border);
+    border-bottom-color: var(--coho-bg);
+    color: var(--coho-primary);
+}
+
+.pwp-tabpanel {
+    border: 1px solid var(--bs-border-color);
+    border-top: none;
+    padding: 0.75rem;
+}
+
+.pwp-tabpanel[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   Avis des lecteurs (<pwp-feedback>, option feedback de site.yml)
+   Bloc « Was this content helpful? » ajouté par le moteur en bas des pages.
+   pwp-feedback.js montre le formulaire (Non) puis le remerciement.
+   ========================================================= */
+.pwp-feedback {
+    margin: 2rem 0 1rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--coho-bg-alt, rgba(125, 125, 125, 0.05));
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius-l);
+    color: var(--coho-text);
+}
+
+.pwp-feedback [hidden] {
+    display: none !important;
+}
+
+.pwp-feedback-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+}
+
+.pwp-feedback .pwp-feedback-question {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 500;
+}
+
+.pwp-feedback-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.pwp-feedback-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-width: 75px;
+    padding: .25rem .75rem;
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius);
+    background: var(--coho-surface);
+    color: var(--coho-text);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.pwp-feedback-button:focus-visible {
+    outline: none;
+    box-shadow: var(--coho-focus-shadow);
+}
+
+.pwp-feedback-button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+/* Oui : contour vert ; Non : contour neutre, comme dans Coho.Docs. */
+.pwp-feedback-button[data-helpful="true"] {
+    border-color: var(--bs-success, #198754);
+    color: var(--bs-success, #198754);
+}
+
+/* En thème sombre, le vert de Bootstrap est trop foncé sur le fond : sa variante éclaircie reste lisible. */
+[data-bs-theme="dark"] .pwp-feedback-button[data-helpful="true"] {
+    border-color: var(--bs-success-text-emphasis, #75b798);
+    color: var(--bs-success-text-emphasis, #75b798);
+}
+
+.pwp-feedback-button[data-helpful="true"]:hover:not(:disabled) {
+    background: var(--bs-success, #198754);
+    color: #fff;
+}
+
+.pwp-feedback-button[data-helpful="false"]:hover:not(:disabled) {
+    background: var(--coho-hover);
+    border-color: var(--coho-muted);
+}
+
+.pwp-feedback-form {
+    display: grid;
+    gap: .5rem;
+    animation: pwpFeedbackIn .3s ease-in-out;
+}
+
+.pwp-feedback-form label {
+    font-size: .95rem;
+    font-weight: 500;
+}
+
+.pwp-feedback-form textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: .375rem .75rem;
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius);
+    background: var(--coho-bg);
+    color: var(--coho-text);
+    font: inherit;
+    font-size: .875rem;
+    resize: vertical;
+}
+
+.pwp-feedback-form textarea:focus {
+    outline: none;
+    border-color: var(--coho-primary);
+    box-shadow: var(--coho-focus-shadow);
+}
+
+/* Envoyer : bouton principal. */
+.pwp-feedback-form .pwp-feedback-button {
+    justify-self: start;
+    border-color: var(--coho-primary);
+    background: var(--coho-primary);
+    color: #fff;
+}
+
+.pwp-feedback-form .pwp-feedback-button:hover:not(:disabled) {
+    border-color: var(--coho-primary-dark);
+    background: var(--coho-primary-dark);
+}
+
+.pwp-feedback .pwp-feedback-thanks {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    color: var(--coho-muted);
+    font-size: .9rem;
+    animation: pwpFeedbackIn .3s ease-in-out;
+}
+
+.pwp-feedback-thanks::before {
+    content: "\2713";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--bs-success, #198754);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+@keyframes pwpFeedbackIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pwp-feedback-button, .pwp-feedback-form, .pwp-feedback .pwp-feedback-thanks {
+        transition: none;
+        animation: none;
+    }
+
+    .pwp-feedback-button:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   7. Page d'accueil (hero, barre d'univers, sections Pro, Maison et Autres)
+   ========================================================= */
+
+:root,
+[data-bs-theme=light] {
+    --home-hero-bg: radial-gradient(ellipse 90% 70% at 50% 0%, #dce9fc 0%, #eaf1fc 65%, #f3f7fd 100%);
+    --home-title: #16243b;
+    --home-sub: #47566f;
+    --home-card: #ffffff;
+    --home-card-border: #dce4f2;
+    --home-tone-blue: #d5e4fa;
+    --home-tone-indigo: #dfe4fb;
+    --home-tone-violet: #ece8fb;
+    --home-tone-green: #dff2e6;
+    --home-tone-gray: #eceef2;
+    --home-shadow: rgba(20, 40, 90, .24);
+    --home-shadow-soft: 0 10px 30px rgba(15, 35, 75, .07);
+    --home-section-warm: #f6f8fb;
+    --home-section-subtle: #f9fafb;
+    --home-pill-bg: rgba(4, 85, 191, .09);
+    --home-pill-text: #0455bf;
+    --home-archived-bg: #fff4df;
+    --home-archived-border: #f7d99c;
+    --home-archived-text: #844d00;
+    --home-green-accent: #09733e;
+    --home-green-soft: #e7f6ee;
+    --home-zunie-gradient: linear-gradient(135deg, #22B5E8 0%, #5ED36A 100%);
+    --home-zunie-accent: #1182aa;
+    --home-zunie-soft: linear-gradient(135deg, rgba(34, 181, 232, .15) 0%, rgba(94, 211, 106, .18) 100%);
+}
+
+[data-bs-theme="dark"] {
+    --home-hero-bg: radial-gradient(ellipse 90% 70% at 50% 0%, #1a2940 0%, #16202e 68%, #1a1f28 100%);
+    --home-title: #eef3fb;
+    --home-sub: #a9b8d0;
+    --home-card: #1f2836;
+    --home-card-border: #313f56;
+    --home-tone-blue: #1b3050;
+    --home-tone-indigo: #212647;
+    --home-tone-violet: #231f3d;
+    --home-tone-green: #182b21;
+    --home-tone-gray: #26282d;
+    --home-shadow: rgba(0, 0, 0, .55);
+    --home-shadow-soft: 0 12px 32px rgba(0, 0, 0, .35);
+    --home-section-warm: #191c22;
+    --home-section-subtle: #1b1d21;
+    --home-pill-bg: rgba(59, 130, 246, .18);
+    --home-pill-text: #93c5fd;
+    --home-archived-bg: rgba(245, 158, 11, .15);
+    --home-archived-border: rgba(245, 158, 11, .35);
+    --home-archived-text: #fbbf24;
+    --home-green-accent: #4ade80;
+    --home-green-soft: rgba(34, 197, 94, .15);
+    --home-zunie-gradient: linear-gradient(135deg, #22B5E8 0%, #5ED36A 100%);
+    --home-zunie-accent: #44c8f2;
+    --home-zunie-soft: linear-gradient(135deg, rgba(34, 181, 232, .2) 0%, rgba(94, 211, 106, .2) 100%);
+}
+
+/* En page d'accueil, supprimer le retrait bas global pour coller proprement les sections au pied de page */
+main.main-content:has(.home-hero) {
+    padding-bottom: 0;
+}
+
+.home-hero {
+    background: var(--home-hero-bg);
+    text-align: center;
+    padding: 4rem 0 0;
+    overflow: hidden;
+    margin-top: -1.75rem;
+}
+
+.home-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: 1rem;
+    padding: .3rem .9rem;
+    border-radius: 2rem;
+    background: var(--home-pill-bg);
+    color: var(--home-pill-text);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+
+.home-hero-title {
+    margin: 0 auto;
+    max-width: 54rem;
+    font-size: clamp(2.1rem, 5.2vw, 3.85rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: var(--home-title);
+}
+
+.home-hero-title em {
+    font-style: normal;
+    color: var(--coho-primary);
+}
+
+.home-hero-sub {
+    margin: 1.25rem auto 1.65rem;
+    max-width: 42rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--home-sub);
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+}
+
+.home-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .78rem 1.85rem;
+    border-radius: 2rem;
+    background: var(--coho-primary);
+    border: 1px solid var(--coho-primary);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.home-cta:hover {
+    background: var(--coho-primary-dark);
+    border-color: var(--coho-primary-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.home-cta-secondary {
+    background: var(--home-card);
+    border-color: var(--home-card-border);
+    color: var(--home-title);
+}
+
+.home-cta-secondary:hover {
+    background: var(--coho-hover);
+    border-color: var(--coho-primary);
+    color: var(--coho-primary);
+}
+
+.home-hero-note {
+    margin: .85rem 0 0;
+    font-size: .86rem;
+    color: var(--coho-muted);
+}
+
+.home-stage {
+    position: relative;
+    margin: 2.75rem auto 0;
+    max-width: 68rem;
+    text-align: left;
+}
+
+/* La capture est coupée par le bas ; la marge du haut laisse voir l'ombre en entier. */
+.home-shot,
+.home-crop {
+    overflow: hidden;
+    padding: 1.8rem 2.6rem 0;
+}
+
+.home-shot {
+    width: 82%;
+    aspect-ratio: 16 / 9.3;
+}
+
+.home-shot img,
+.home-crop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .5rem .5rem 0 0;
+    filter: drop-shadow(0 12px 18px var(--home-shadow));
+}
+
+.home-clip {
+    position: absolute;
+    left: -2rem;
+    bottom: 6%;
+    width: 20rem;
+    max-width: 36%;
+    height: auto;
+    border-radius: .6rem;
+    filter: drop-shadow(0 10px 20px var(--home-shadow));
+}
+
+.home-picker {
+    position: absolute;
+    right: 0;
+    top: 9%;
+    width: 22.5rem;
+    padding: 1.25rem;
+    border-radius: 1.1rem;
+    background: var(--home-card);
+    border: 1px solid var(--home-card-border);
+    box-shadow: 0 16px 46px var(--home-shadow);
+}
+
+.home-picker h2 {
+    margin: 0 0 .9rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--home-title);
+    border: 0;
+    padding: 0;
+}
+
+.home-picks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+}
+
+.home-pick {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: .72rem .65rem;
+    border: 1px solid var(--coho-border);
+    border-radius: .7rem;
+    text-align: left;
+    font-size: .86rem;
+    line-height: 1.28;
+    color: var(--coho-text);
+    background: var(--coho-surface);
+    text-decoration: none;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.home-pick-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .35rem;
+}
+
+.home-pick-icon {
+    font-size: 1rem;
+    color: var(--coho-primary);
+}
+
+.home-pick-tag {
+    font-style: normal;
+    font-size: .68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .1rem .42rem;
+    border-radius: 1rem;
+    background: var(--home-pill-bg);
+    color: var(--home-pill-text);
+}
+
+.home-pick-action {
+    display: block;
+    color: var(--coho-muted);
+    font-size: .8rem;
+}
+
+.home-pick strong {
+    display: block;
+    margin-top: .2rem;
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--coho-text);
+}
+
+.home-pick:hover {
+    border-color: var(--coho-primary);
+    background: var(--coho-primary-light);
+    transform: translateY(-1px);
+}
+
+.home-pick:hover strong {
+    color: var(--coho-primary);
+}
+
+.home-pick-old {
+    border-style: dashed;
+    color: var(--coho-muted);
+}
+
+.home-pick-old strong {
+    color: var(--coho-muted);
+}
+
+.home-cta-block {
+    display: flex;
+    width: 100%;
+    margin-top: .85rem;
+    padding: .58rem;
+    font-size: .88rem;
+    text-align: center;
+}
+
+/* --- Barre de navigation par univers sous le hero (<home-nav>) --- */
+.home-universe-bar {
+    background: var(--coho-surface);
+    border-top: 1px solid var(--coho-border);
+    border-bottom: 1px solid var(--coho-border);
+    padding: 1rem 0;
+}
+
+.home-universe-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.home-universe-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+}
+
+.home-universe-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .5rem .95rem;
+    border-radius: .75rem;
+    border: 1px solid var(--coho-border);
+    background: var(--coho-bg);
+    color: var(--coho-text);
+    text-decoration: none;
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+
+.home-universe-pill i {
+    font-size: 1.15rem;
+    color: var(--coho-primary);
+}
+
+.home-universe-pill.home-universe-home i {
+    color: var(--home-green-accent);
+}
+
+.home-universe-pill.home-universe-other i {
+    color: var(--coho-muted);
+}
+
+.home-universe-pill span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.home-universe-pill strong {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.home-universe-pill small {
+    font-size: .76rem;
+    color: var(--coho-muted);
+}
+
+.home-universe-pill:hover {
+    border-color: var(--coho-primary);
+    background: var(--coho-primary-light);
+    color: var(--coho-text);
+    transform: translateY(-1px);
+}
+
+.home-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1.25rem;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--coho-muted);
+}
+
+.home-pillars li {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.home-pillars i {
+    color: var(--coho-primary);
+    font-size: .78rem;
+}
+
+/* --- Sections thématiques d'accueil (<home-section>) --- */
+.home-category-section {
+    padding: 4.5rem 0;
+    scroll-margin-top: 4.25rem;
+}
+
+.home-category-warm {
+    background: var(--home-section-warm);
+    border-top: 1px solid var(--coho-border);
+    border-bottom: 1px solid var(--coho-border);
+}
+
+.home-category-subtle {
+    background: var(--home-section-subtle);
+}
+
+.home-category-header {
+    max-width: 46rem;
+    margin-bottom: 2.75rem;
+}
+
+.home-category-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: .6rem;
+    padding: .28rem .75rem;
+    border-radius: 2rem;
+    background: var(--home-pill-bg);
+    color: var(--home-pill-text);
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.home-category-warm .home-category-kicker {
+    background: var(--home-green-soft);
+    color: var(--home-green-accent);
+}
+
+.home-category-subtle .home-category-kicker {
+    background: var(--coho-hover);
+    color: var(--coho-muted);
+}
+
+.home-category-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--home-title);
+    margin: 0 0 .7rem;
+    border: 0;
+    padding: 0;
+}
+
+.home-category-desc {
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--coho-muted);
+    margin: 0;
+}
+
+.home-category-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 3.75rem;
+}
+
+/* --- Métadonnées communes aux fiches produits (nom et pastille) --- */
+.home-product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.home-product-name {
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--coho-primary);
+}
+
+.home-accent-green .home-product-name {
+    color: var(--home-green-accent);
+}
+
+.home-accent-zunie .home-product-name {
+    background: var(--home-zunie-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.home-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: .18rem .6rem;
+    border-radius: 2rem;
+    font-size: .74rem;
+    font-weight: 600;
+    background: var(--home-pill-bg);
+    color: var(--home-pill-text);
+}
+
+/* --- Vitrines produits Pro en 2 colonnes (<home-pro-product>) --- */
+.home-pro-item {
+    padding: 2rem;
+    border-radius: 1.35rem;
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    box-shadow: var(--home-shadow-soft);
+}
+
+.home-pro-heading {
+    margin: .65rem 0 .75rem;
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    line-height: 1.22;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--home-title);
+}
+
+.home-pro-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--coho-muted);
+    margin-bottom: 1.25rem;
+}
+
+.home-feature-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .55rem;
+    margin-bottom: 1.6rem;
+}
+
+.home-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    font-size: .95rem;
+    line-height: 1.4;
+    color: var(--coho-text);
+}
+
+.home-feature-list i {
+    color: var(--coho-primary);
+    font-size: .8rem;
+    margin-top: .22rem;
+    flex-shrink: 0;
+}
+
+.home-pro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .7rem;
+}
+
+.home-btn-primary,
+.home-btn-outline {
+    border-radius: 2rem;
+    padding: .58rem 1.35rem;
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.home-pro-visual {
+    position: relative;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border-radius: 1.1rem;
+}
+
+.home-pro-visual.has-clip {
+    padding-bottom: 2.4rem;
+}
+
+.home-pro-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .6rem;
+    box-shadow: 0 14px 36px var(--home-shadow);
+}
+
+.home-pro-clip {
+    position: absolute;
+    right: 1rem;
+    bottom: -.85rem;
+    width: 40%;
+    max-width: 16rem;
+    height: auto;
+    border-radius: .55rem;
+    filter: drop-shadow(0 10px 22px var(--home-shadow));
+}
+
+.home-pro-reverse .home-pro-clip {
+    right: auto;
+    left: 1rem;
+}
+
+/* --- Cartes produits Maison en grille 2 colonnes (<home-card>) --- */
+.home-lifestyle-card {
+    position: relative;
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: var(--home-shadow-soft);
+}
+
+
+
+.home-accent-green .home-pill-badge {
+    background: var(--home-green-soft);
+    color: var(--home-green-accent);
+}
+
+.home-accent-zunie .home-pill-badge {
+    background: var(--home-zunie-soft);
+    color: var(--home-zunie-accent);
+}
+
+.home-lifestyle-art {
+    width: 100%;
+    aspect-ratio: 16 / 9.8;
+    padding: 1.35rem 1.35rem 0;
+    overflow: hidden;
+    background: var(--coho-header);
+    border-bottom: 1px solid var(--coho-border);
+}
+
+.home-accent-green .home-lifestyle-art {
+    background: var(--home-tone-green);
+}
+
+.home-accent-zunie .home-lifestyle-art {
+    background: var(--home-zunie-soft);
+}
+
+.home-lifestyle-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: .5rem .5rem 0 0;
+    box-shadow: 0 10px 26px var(--home-shadow);
+    display: block;
+    transition: transform .35s ease;
+}
+
+.home-lifestyle-body {
+    padding: 1.65rem 1.75rem 1.6rem;
+}
+
+.home-lifestyle-heading {
+    margin: .5rem 0 .65rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--home-title);
+}
+
+.home-lifestyle-desc {
+    font-size: .98rem;
+    line-height: 1.58;
+    color: var(--coho-muted);
+    margin-bottom: 1.15rem;
+}
+
+.home-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem .85rem;
+    margin-bottom: 1rem;
+}
+
+.home-feature-grid li {
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+    font-size: .88rem;
+    line-height: 1.35;
+    color: var(--coho-text);
+}
+
+.home-feature-grid i {
+    font-size: .76rem;
+    margin-top: .18rem;
+    flex-shrink: 0;
+    color: var(--coho-primary);
+}
+
+.home-accent-green .home-feature-grid i {
+    color: var(--home-green-accent);
+}
+
+.home-accent-zunie .home-feature-grid i {
+    color: var(--home-zunie-accent);
+}
+
+.home-lifestyle-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    border-top: 1px solid var(--coho-border);
+}
+
+.home-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem 1.15rem;
+    border-radius: 2rem;
+    font-size: .92rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--coho-primary);
+    color: #fff;
+    transition: opacity .18s ease, gap .18s ease;
+}
+
+.home-accent-green .home-card-cta {
+    background: var(--home-green-accent);
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .home-accent-green .home-card-cta {
+    color: #092214;
+}
+
+.home-accent-zunie .home-card-cta {
+    background: var(--home-zunie-gradient);
+    color: #052c36;
+}
+
+[data-bs-theme="dark"] .home-accent-zunie .home-card-cta {
+    color: #052c36;
+}
+
+.home-card-cta:hover {
+    opacity: .9;
+    gap: .55rem;
+}
+
+.home-card-secondary-link {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--coho-muted);
+    text-decoration: none;
+}
+
+.home-card-secondary-link:hover {
+    color: var(--coho-primary);
+    text-decoration: underline;
+}
+
+/* --- Carte Autres produits / logiciels archivés (<home-other-product>) --- */
+.home-other-card {
+    background: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: 1.15rem;
+    overflow: hidden;
+    box-shadow: var(--home-shadow-soft);
+}
+
+.home-other-art {
+    height: 100%;
+    min-height: 220px;
+    background: var(--home-tone-gray);
+    overflow: hidden;
+}
+
+.home-other-art-img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.8);
+    transition: filter .25s ease, transform .3s ease;
+}
+
+.home-other-body {
+    padding: 1.65rem 2rem;
+}
+
+.home-badge-archived {
+    display: inline-flex;
+    align-items: center;
+    padding: .2rem .65rem;
+    border-radius: 2rem;
+    background: var(--home-archived-bg);
+    border: 1px solid var(--home-archived-border);
+    color: var(--home-archived-text);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.home-other-heading {
+    margin: .45rem 0 .6rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--home-title);
+}
+
+.home-other-desc {
+    font-size: .96rem;
+    line-height: 1.58;
+    color: var(--coho-muted);
+    margin-bottom: 1.15rem;
+    max-width: 48rem;
+}
+
+.home-other-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.home-other-btn {
+    border-radius: 2rem;
+    padding: .45rem 1.15rem;
+    font-weight: 600;
+}
+
+/* --- Classes historiques conservées (<home-showcase>) et palettes partagées --- */
+.home-band {
+    padding: 4.5rem 1.5rem 0;
+    text-align: center;
+    scroll-margin-top: 4.25rem;
+}
+
+.home-kicker {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--coho-primary);
+}
+
+.home-band h2 {
+    margin: .5rem auto .7rem;
+    max-width: 48rem;
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    border: 0;
+    padding: 0;
+}
+
+.home-band p {
+    margin: 0 auto 1.1rem;
+    max-width: 38rem;
+    font-size: 1.05rem;
+    color: var(--coho-muted);
+}
+
+.home-links a {
+    margin: 0 .7rem;
+    font-weight: 500;
+    color: var(--coho-primary);
+    text-decoration: none;
+}
+
+.home-badge {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .1rem .65rem;
+    border-radius: 1rem;
+    background: var(--home-archived-bg);
+    color: var(--home-archived-text);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    vertical-align: middle;
+}
+
+.home-panel {
+    max-width: 69rem;
+    margin: 2.1rem auto 0;
+    padding: 2.6rem 2.6rem 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.home-panel .home-crop {
+    padding: 1.2rem;
+    aspect-ratio: 16 / 9.6;
+}
+
+.home-tone-blue {
+    background: var(--home-tone-blue);
+}
+
+.home-tone-indigo {
+    background: var(--home-tone-indigo);
+}
+
+.home-tone-violet {
+    background: var(--home-tone-violet);
+}
+
+.home-tone-green {
+    background: var(--home-tone-green);
+}
+
+.home-tone-gray {
+    background: var(--home-tone-gray);
+}
+
+.home-tone-gray .home-crop img {
+    filter: grayscale(.6) drop-shadow(0 10px 10px var(--home-shadow));
+    opacity: .9;
+}
+
+@media (max-width: 991.98px) {
+    .home-hero {
+        padding-top: 2.75rem;
+    }
+
+    .home-shot {
+        width: 100%;
+        padding: 1.2rem .8rem 0;
+        aspect-ratio: 16 / 8.2;
+    }
+
+    .home-picker {
+        position: static;
+        width: auto;
+        margin: 1rem .5rem 1.5rem;
+    }
+
+    .home-clip,
+    .home-pro-clip {
+        display: none;
+    }
+
+    .home-pro-visual.has-clip {
+        padding-bottom: 1.5rem;
+    }
+
+    .home-pro-item {
+        padding: 1.5rem;
+    }
+
+    .home-pro-visual {
+        padding: 1.15rem;
+    }
+
+    .home-panel {
+        padding: 1.2rem .8rem 0;
+    }
+
+    .home-panel .home-crop {
+        padding: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .home-category-section {
+        padding: 3.25rem 0;
+    }
+
+    .home-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-lifestyle-body,
+    .home-other-body {
+        padding: 1.35rem;
+    }
+}
+
+/* =========================================================
+   8. Pages produit (product-hero)
+   Capture principale sur un panneau teinté (home-tone-*) et une
+   capture secondaire en bas à droite qui déborde du panneau.
+   ========================================================= */
+
+.product-hero {
+    position: relative;
+    margin: 1.5rem 0 3.5rem;
+    padding: 2.4rem;
+    border-radius: 1.25rem;
+}
+
+.product-hero-main img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .6rem;
+    box-shadow: 0 12px 34px var(--home-shadow);
+}
+
+.product-hero-has-clip .product-hero-main {
+    width: 90%;
+}
+
+.product-hero-clip {
+    position: absolute;
+    right: 5%;
+    bottom: -2.2rem;
+    width: 36%;
+    height: auto;
+    border-radius: .6rem;
+    filter: drop-shadow(0 10px 22px var(--home-shadow));
+}
+
+@media (max-width: 900px) {
+    .product-hero {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .product-hero-has-clip .product-hero-main {
+        width: 100%;
+    }
+
+    .product-hero-clip {
+        position: static;
+        display: block;
+        width: 70%;
+        margin: .8rem 0 0 auto;
+        filter: none;
+        box-shadow: 0 6px 18px var(--home-shadow);
+    }
+}
+
+/* =========================================================
+   9. Pages produit (product-gallery)
+   Grande capture au-dessus, miniatures en grille en dessous.
+   Chaque miniature est un radio : :has() affiche en grand la capture
+   cochée, ou la première tant qu'aucune ne l'est. Pas de JavaScript.
+   ========================================================= */
+
+.product-gallery {
+    display: grid;
+    grid-template-columns: repeat(var(--product-gallery-cols, 4), minmax(0, 1fr));
+    gap: .9rem;
+    margin: 1.5rem 0 2.5rem;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+}
+
+/* Les enfants se placent directement dans la grille du parent */
+.product-gallery-item {
+    display: contents;
+}
+
+/* Grande image : une seule visible, sur toute la largeur, avant les miniatures */
+.product-gallery .product-gallery-slide {
+    display: none;
+    grid-column: 1 / -1;
+    order: -1;
+    margin: 0 0 .5rem;
+}
+
+.product-gallery-item:has(.product-gallery-input:checked) .product-gallery-slide,
+.product-gallery:not(:has(.product-gallery-input:checked)) .product-gallery-item:first-child .product-gallery-slide {
+    display: block;
+    animation: product-gallery-in .25s ease;
+}
+
+.product-gallery .product-gallery-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: .6rem;
+    box-shadow: 0 12px 34px var(--home-shadow);
+}
+
+.product-gallery .product-gallery-slide figcaption {
+    margin-top: .8rem;
+    font-size: .95rem;
+}
+
+/* Miniatures */
+.product-gallery-thumb {
+    position: relative;
+    display: block;
+    margin: 0;
+    border-radius: .5rem;
+    cursor: pointer;
+    opacity: .7;
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    transition: opacity .15s ease, outline-color .15s ease, transform .15s ease;
+}
+
+.product-gallery .product-gallery-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: .5rem;
+    box-shadow: 0 4px 12px var(--home-shadow);
+}
+
+.product-gallery-thumb:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.product-gallery-thumb:has(.product-gallery-input:checked),
+.product-gallery:not(:has(.product-gallery-input:checked)) .product-gallery-item:first-child .product-gallery-thumb {
+    opacity: 1;
+    outline-color: var(--coho-primary);
+}
+
+.product-gallery-thumb:has(.product-gallery-input:focus-visible) {
+    opacity: 1;
+    outline-color: var(--coho-primary);
+    box-shadow: 0 0 0 6px rgba(var(--coho-primary-rgb), .25);
+}
+
+/* Le radio reste focusable (flèches du clavier) mais invisible */
+.product-gallery-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes product-gallery-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-gallery-item:has(.product-gallery-input:checked) .product-gallery-slide,
+    .product-gallery:not(:has(.product-gallery-input:checked)) .product-gallery-item:first-child .product-gallery-slide {
+        animation: none;
+    }
+
+    .product-gallery-thumb,
+    .product-gallery-thumb:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product-gallery {
+        gap: .5rem;
+        padding: .8rem;
+        border-radius: 1rem;
+    }
+
+    .product-gallery-thumb {
+        outline-offset: 2px;
+    }
+}
+
+/* --- Méga-menu Solutions (bandeau déroulant) --- */
+.coho-navbar .dropdown-mega {
+    position: static;
+}
+
+.coho-navbar .mega-menu {
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: 100%;
+    margin-top: 0;
+    padding: 1rem 0 1.25rem;
+    border: 0;
+    border-radius: 0 0 1rem 1rem;
+    background-color: var(--coho-bg);
+}
+
+.mega-menu-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.mega-menu-card {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--coho-border);
+    border-radius: 1rem;
+    background-color: var(--coho-navbar-bg);
+}
+
+.mega-menu-title {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--coho-text);
+}
+
+.mega-menu-link {
+    display: block;
+    padding: .6rem .75rem;
+    margin: 0 -.75rem;
+    border-radius: .5rem;
+    text-decoration: none;
+    color: var(--coho-text);
+    border: 1px solid transparent;
+}
+
+.mega-menu-link:hover {
+    background-color: var(--coho-hover);
+    border: 1px solid var(--coho-primary);
+}
+
+.mega-menu-name {
+    display: block;
+    font-weight: 600;
+}
+
+.mega-menu-link:hover .mega-menu-name {
+    color: var(--coho-primary);
+}
+
+.mega-menu-desc {
+    display: block;
+    font-size: .9rem;
+    color: var(--coho-muted);
+}
+
+@media (max-width: 991.98px) {
+    .coho-navbar .mega-menu {
+        position: static;
+        box-shadow: none !important;
+        padding: .5rem 0;
+    }
+
+    .mega-menu-inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Sections dépliables (<collapsible-section>) --- */
+.doc-collapsible {
+    background-color: var(--coho-surface);
+    border: 1px solid var(--coho-border);
+    border-radius: var(--coho-radius-l);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doc-collapsible:hover {
+    border-color: var(--coho-primary);
+}
+
+.doc-collapsible[open] {
+    box-shadow: var(--coho-shadow);
+}
+
+.doc-collapsible-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    font-weight: 600;
+    color: var(--coho-text);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.doc-collapsible-summary::-webkit-details-marker {
+    display: none;
+}
+
+.doc-collapsible-summary:hover {
+    background-color: var(--coho-hover);
+    color: var(--coho-primary);
+}
+
+.doc-collapsible-summary:focus-visible {
+    outline: none;
+    box-shadow: inset var(--coho-focus-shadow);
+}
+
+.doc-collapsible[open] > .doc-collapsible-summary {
+    background-color: var(--coho-hover);
+    border-bottom: 1px solid var(--coho-border);
+    color: var(--coho-primary);
+}
+
+.doc-collapsible-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.doc-collapsible-icon {
+    color: var(--coho-primary);
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.doc-collapsible-chevron {
+    color: var(--coho-muted);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.doc-collapsible[open] > .doc-collapsible-summary .doc-collapsible-chevron {
+    transform: rotate(180deg);
+    color: var(--coho-primary);
+}
+
+.doc-collapsible-body {
+    padding: 1rem 1.1rem;
+    color: var(--coho-text);
+}
+
+.doc-collapsible-body > :first-child {
+    margin-top: 0;
+}
+
+.doc-collapsible-body > :last-child {
+    margin-bottom: 0;
+}
+

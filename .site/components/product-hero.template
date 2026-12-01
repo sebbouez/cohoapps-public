@@ -1,0 +1,44 @@
+---
+label: Produit, vitrine
+description: Grande capture principale sur un panneau teinté, avec une capture secondaire qui déborde en bas à droite, pour le haut d'une page produit.
+category: Produits
+icon: ImageSearch
+body: none
+attributes:
+  image:
+    type: image
+    label: Capture principale
+    required: true
+  image-alt:
+    type: text
+    label: Texte alternatif de la capture
+    prose: true
+    advanced: true
+  clip:
+    type: image
+    label: Capture secondaire (bas droite)
+  clip-alt:
+    type: text
+    label: Texte alternatif de la capture secondaire
+    prose: true
+    advanced: true
+  tone:
+    type: text
+    label: Couleur du panneau (blue, violet, green, gray)
+    default: blue
+    advanced: true
+preview:
+  layout: banner
+  image: "{image}"
+---
+{%- comment -%}
+  <product-hero image="/images/vista/vista_ui2.png" image-alt="Vista" tone="blue" clip="/images/home_clip_vista.png" clip-alt="Annotations" />
+  Capture principale sur un panneau coloré (mêmes teintes que home-showcase) et une capture secondaire
+  alignée en bas à droite, qui peut sortir du panneau. Sous 900 px la secondaire passe sous la principale.
+{%- endcomment -%}
+<div class="product-hero{% if clip != blank %} product-hero-has-clip{% endif %} home-tone-{{ tone | default: "blue" }}">
+    <div class="product-hero-main"><img src="{{ image | url }}" alt="{{ image_alt }}"/></div>
+    {%- if clip != blank %}
+    <img class="product-hero-clip" src="{{ clip | url }}" alt="{{ clip_alt }}" loading="lazy"/>
+    {%- endif %}
+</div>

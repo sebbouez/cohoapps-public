@@ -1,0 +1,9 @@
+title: Introduction to PowerDocs
+items:
+  - page: powerdocs/index.md
+  - page: powerdocs/watermark.md
+  - page: powerdocs/build-plans.md
+  - page: powerdocs/drawings.md
+  - page: powerdocs/language-packs.md
+  - page: powerdocs/cli.md
+  - page: powerdocs/classification.md

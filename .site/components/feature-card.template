@@ -1,0 +1,64 @@
+---
+label: Carte de fonctionnalité
+description: Carte avec illustration, titre, texte et lien, à placer dans une grille de cartes.
+category: Mise en page
+icon: CardUi
+parent: feature-cards
+body: text
+bodyLabel: Description longue
+attributes:
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  img:
+    type: image
+    label: Illustration
+  description:
+    type: multiline
+    label: Description
+    maxLength: 300
+    prose: true
+  readmore-url:
+    type: link
+    label: Lien « en savoir plus »
+  readmore-text:
+    type: text
+    label: Texte du lien
+    default: Learn more
+    prose: true
+  class:
+    type: text
+    label: Classes CSS
+    advanced: true
+preview:
+  layout: card
+  title: "{title}"
+  text: "{description}"
+  image: "{img}"
+---
+{%- comment -%}
+  <feature-card title="…" img="/images/x.svg" description="…" readmore-url="page.md" readmore-text="Learn more"></feature-card>
+  La description peut aussi être le contenu de la balise.
+{%- endcomment -%}
+<div class="col">
+    <div class="doc-feature-card card h-100{% if class != blank %} {{ class }}{% endif %}">
+        <div class="card-body d-flex flex-column align-items-start">
+            {%- if img != blank %}
+            <div class="doc-feature-card-img-wrapper mb-3"><img src="{{ img | url }}" alt="{{ title }}" class="doc-feature-card-img"/></div>
+            {%- endif %}
+            {%- if title != blank %}
+            <span class="card-title doc-feature-card-title fw-semibold mb-2">{{ title }}</span>
+            {%- endif %}
+            {%- if description != blank %}
+            <p class="card-text doc-feature-card-text text-muted mb-3 flex-grow-1">{{ description }}</p>
+            {%- elsif body != blank %}
+            <div class="card-text doc-feature-card-text text-muted mb-3 flex-grow-1">{{ body | raw }}</div>
+            {%- endif %}
+            {%- if readmore_url != blank %}
+            <a href="{{ readmore_url | url }}" class="doc-feature-card-link text-primary text-decoration-none fw-medium d-inline-flex align-items-center gap-1 mt-auto">{{ readmore_text | default: "Learn more" }} <i class="bi bi-arrow-right"></i></a>
+            {%- endif %}
+        </div>
+    </div>
+</div>

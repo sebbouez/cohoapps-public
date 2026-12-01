@@ -1,0 +1,6 @@
+title: Version
+items:
+  - title: 26.10.0.0 (latest)
+    page: dev/powerdocs/_26.10.0.0/index.md
+  - title: 26.9.0.0
+    page: dev/powerdocs/_26.9.0.0/index.md

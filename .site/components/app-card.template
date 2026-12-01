@@ -1,0 +1,113 @@
+---
+label: Carte de produit
+description: Carte présentant une application ou un produit avec plateformes et liens.
+category: Produits
+icon: CardUi
+parent: app-cards
+body: text
+bodyLabel: Description
+attributes:
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  image:
+    type: image
+    label: Image
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+    advanced: true
+  windows:
+    type: bool
+    label: Windows
+  linux:
+    type: bool
+    label: Linux
+  macos:
+    type: bool
+    label: macOS
+  link1-url:
+    type: link
+    label: Lien 1 (URL)
+  link1-text:
+    type: text
+    label: Lien 1 (texte)
+    default: Read more...
+    prose: true
+  link2-url:
+    type: link
+    label: Lien 2 (URL)
+  link2-text:
+    type: text
+    label: Lien 2 (texte)
+    default: Read more...
+    prose: true
+  link3-url:
+    type: link
+    label: Lien 3 (URL)
+  link3-text:
+    type: text
+    label: Lien 3 (texte)
+    default: Read more...
+    prose: true
+  col-class:
+    type: text
+    label: Classes de colonnes
+    default: col-12 col-sm-6 col-lg-4
+    advanced: true
+preview:
+  layout: card
+  title: "{title}"
+  text: "{body}"
+  image: "{image}"
+---
+{%- comment -%}
+  <app-card title="Vista" image="/images/art_vista.png" windows="true" linux="true" macos="true"
+            link1-url="vista/index.md" link1-text="Discover Vista" link2-url="…" link2-text="…" link3-url="…" link3-text="…">
+    description
+  </app-card>
+{%- endcomment -%}
+<div class="{{ col_class | default: "col-12 col-sm-6 col-lg-4" }}">
+    <div class="product-card h-100 d-flex flex-column">
+        {%- if image != blank %}
+        <div class="product-card-art mb-3 overflow-hidden rounded-3">
+            <img src="{{ image | url }}" alt="{{ image_alt | default: title }}" class="img-fluid w-100 product-card-art-img"/>
+        </div>
+        {%- endif %}
+        <div class="d-flex align-items-center gap-3 px-2">
+            <h2 class="card-title h3 mb-0">{{ title }}</h2>
+        </div>
+        <div class="product-card-content flex-grow-1 d-flex flex-column px-2 pb-2">
+            {%- if windows == "true" or linux == "true" or macos == "true" %}
+            <div class="d-flex align-items-center gap-2 mb-3">
+                {%- if windows == "true" %}
+                <span class="os-badge os-badge-windows"><i class="bi bi-windows me-1"></i>Windows</span>
+                {%- endif %}
+                {%- if linux == "true" %}
+                <span class="os-badge os-badge-linux"><i class="bi bi-ubuntu me-1"></i>Linux</span>
+                {%- endif %}
+                {%- if macos == "true" %}
+                <span class="os-badge os-badge-macos"><i class="bi bi-apple me-1"></i>macOS</span>
+                {%- endif %}
+            </div>
+            {%- endif %}
+            <p class="product-card-desc flex-grow-1 mb-4">{{ body | raw }}</p>
+            {%- if link1_url != blank or link2_url != blank or link3_url != blank %}
+            <div class="card-footer bg-transparent border-0 p-0 mt-auto d-flex flex-column align-items-start">
+                {%- if link1_url != blank %}
+                <a href="{{ link1_url | url }}" class="product-read-more">{{ link1_text | default: "Read more..." }}</a>
+                {%- endif %}
+                {%- if link2_url != blank %}
+                <a href="{{ link2_url | url }}" class="product-read-more">{{ link2_text | default: "Read more..." }}</a>
+                {%- endif %}
+                {%- if link3_url != blank %}
+                <a href="{{ link3_url | url }}" class="product-read-more">{{ link3_text | default: "Read more..." }}</a>
+                {%- endif %}
+            </div>
+            {%- endif %}
+        </div>
+    </div>
+</div>

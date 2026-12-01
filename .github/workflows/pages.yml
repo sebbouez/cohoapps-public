@@ -1,0 +1,61 @@
+# Publie le site Coho Apps sur GitHub Pages : génération du HTML avec CohoPages.Cli, puis déploiement.
+# Le générateur est le binaire .build/bin/cohopages, versionné dans le dépôt (voir .build/README.md).
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; une publication en cours n'est pas interrompue.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --strict : les avertissements du rapport (lien cassé, image sans alt…) font aussi échouer la publication.
+      - name: Générer le site
+        run: |
+          chmod +x .build/bin/cohopages
+          .build/bin/cohopages build . "$RUNNER_TEMP/site" --clean --strict \
+            --report "$RUNNER_TEMP/site-report.json"
+          # Les dossiers commençant par « _ » (_theme) ne doivent pas être traités par Jekyll.
+          touch "$RUNNER_TEMP/site/.nojekyll"
+
+      - name: Conserver le rapport de génération
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-generation
+          path: ${{ runner.temp }}/site-report.json
+          if-no-files-found: ignore
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

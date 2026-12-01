@@ -1,0 +1,161 @@
+{%- comment -%}
+  Page de documentation : menu de la section à gauche, article au centre, « On this page » à droite.
+
+  Le menu affiché dépend du dossier de la page :
+    vista/…                    => vista.menu.yml
+    kb/vista/…                 => kb-vista.menu.yml
+    dev/vista/…                => dev-vista.menu.yml (la version la plus récente)
+    dev/vista/_26.9.0.0/…      => dev-vista-26-9-0-0.menu.yml
+  Le fichier de menu est facultatif : s'il n'existe pas, le menu est la navigation automatique des pages du dossier
+  correspondant (zunie/, kb/vista/, dev/vista/…), dans l'ordre de leur champ « order » puis de leur nom.
+  Une page peut en choisir un autre avec « menu: <nom> » dans son en-tête YAML.
+{%- endcomment -%}
+{%- assign parts = page.path | split: "/" -%}
+{%- assign section = "" -%}
+{%- assign folder = "" -%}
+{%- assign versions = "" -%}
+{%- if parts.size > 1 -%}
+  {%- assign section = parts[0] -%}
+  {%- assign folder = parts[0] -%}
+  {%- if section == "kb" and parts.size > 2 -%}
+    {%- assign section = "kb-" | append: parts[1] -%}
+    {%- assign folder = "kb/" | append: parts[1] -%}
+  {%- elsif section == "dev" and parts.size > 2 -%}
+    {%- assign section = "dev-" | append: parts[1] -%}
+    {%- assign folder = "dev/" | append: parts[1] -%}
+    {%- assign versions = section | append: "-versions" -%}
+    {%- assign marker = parts[2] | slice: 0 -%}
+    {%- if marker == "_" -%}
+      {%- assign version = parts[2] | remove_first: "_" | replace: ".", "-" | downcase -%}
+      {%- assign section = section | append: "-" | append: version -%}
+      {%- assign folder = folder | append: "/" | append: parts[2] -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page.meta.menu -%}
+  {%- assign section = page.meta.menu -%}
+  {%- assign folder = "" -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.language }}" data-site-url="{{ site.url }}">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{{ page.title }} - {{ site.title }}</title>
+    {%- if page.description != blank %}
+    <meta name="description" content="{{ page.description }}"/>
+    {%- endif %}
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,300..700&display=swap"/>
+    <link rel="stylesheet" href="{{ site.theme_css }}"/>
+    <script src="{{ site.url }}_theme/theme-init.js"></script>
+</head>
+<body>
+
+{{ header | raw }}
+
+<main class="main-content">
+    <div class="container-xxl">
+        <div class="row gx-4">
+            {%- if section != "" %}
+            <aside class="col-lg-3 col-xl-3 mb-lg-4 doc-sidebar-aside">
+                <div class="offcanvas-lg offcanvas-start doc-sidebar-offcanvas" tabindex="-1" id="docSidebarNav" aria-label="Section menu">
+                    <div class="offcanvas-header d-lg-none border-bottom">
+                        <h5 class="offcanvas-title doc-sidebar-title mb-0">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docSidebarNav" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body doc-sidebar-offcanvas-body">
+                        <div class="doc-sidebar">
+                            {%- if versions != "" %}
+                            <pwp-menu source="{{ versions }}.menu.yml" variant="versions" />
+                            {%- endif %}
+                            <pwp-menu source="{{ section }}.menu.yml" folder="{{ folder }}" variant="sidebar" />
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            {%- endif %}
+
+            <article class="{% if section != "" %}col-lg-6 col-xl-7{% else %}col-lg-9 col-xl-10{% endif %} doc-content mb-4">
+                {%- if section != "" %}
+                <div class="d-lg-none mb-3 doc-mobile-menu-wrapper">
+                    <button class="btn doc-mobile-menu-btn d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#docSidebarNav" aria-controls="docSidebarNav" aria-label="Open navigation menu">
+                        <i class="bi bi-list fs-5"></i>
+                        <span>Menu</span>
+                    </button>
+                </div>
+                {%- endif %}
+
+                <nav class="breadcrumb" aria-label="breadcrumb">
+                    <span class="breadcrumb-item"><a href="{{ site.url }}"><i class="bi bi-house-door me-1"></i>Home</a></span>
+                    {%- for part in parts %}
+                    {%- unless forloop.last %}
+                    <span class="breadcrumb-item">{{ part | remove_first: "_" | capitalize }}</span>
+                    {%- endunless %}
+                    {%- endfor %}
+                    <span class="breadcrumb-item active" aria-current="page">{{ page.title }}</span>
+                </nav>
+
+                <div class="doc-article-card">
+                    {%- if page.meta.iacontent %}
+                    <div class="doc-ai-banner mb-3">
+                        <i class="bi bi-robot me-2 fs-5"></i>
+                        <span>Some parts of this article have been written with AI. Be aware that AI can make mistakes.</span>
+                    </div>
+                    {%- endif %}
+
+                    {%- if page.meta.appliesTo %}
+                    <div class="doc-applies-to mb-3 d-flex align-items-center gap-2">
+                        <span class="text-muted small fw-semibold">Applies to :</span>
+                        {%- for product in page.meta.appliesTo %}
+                        <span class="os-badge">{{ product }}</span>
+                        {%- endfor %}
+                    </div>
+                    {%- endif %}
+
+                    {%- if page.description != blank %}
+                    <div class="doc-lead-box mb-4"><p class="mb-0 text-muted">{{ page.description }}</p></div>
+                    {%- endif %}
+
+                    <div class="markdown-body">
+                        <h1>{{ page.title }}</h1>
+                        {{ page.content | raw }}
+                    </div>
+
+                    <hr class="my-4"/>
+                    <div class="d-flex justify-content-between align-items-center text-muted small">
+                        <a href="#" class="text-muted text-decoration-none" data-back-to-top>
+                            <i class="bi bi-arrow-up me-1"></i>Back to top
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="col-lg-3 col-xl-2 d-none d-lg-block">
+                <div class="doc-on-this-page" id="docOnThisPage" hidden>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="doc-on-this-page-title">On this page</span>
+                    </div>
+                    <nav class="on-this-page-nav">
+                        <ul class="nav flex-column on-this-page-list"></ul>
+                    </nav>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+{{ footer | raw }}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="{{ site.url }}_theme/script.js"></script>
+<script src="{{ site.url }}_theme/pwp-tabs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+---
+label: Capture de galerie
+description: Une capture de la galerie produit : miniature cliquable et vue en grand.
+category: Produits
+icon: Image
+parent: product-gallery
+body: none
+attributes:
+  image:
+    type: image
+    label: Capture
+    required: true
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+  caption:
+    type: text
+    label: Légende (sous la grande image)
+    prose: true
+preview:
+  layout: card
+  title: "{image-alt}"
+  text: "{caption}"
+  image: "{image}"
+---
+{%- comment -%}
+  <product-gallery-item image="/images/zunie/albums.png" image-alt="Albums" caption="…"></product-gallery-item>
+  À placer dans <product-gallery>. La grande image et la miniature sont rendues ici ; la mise en page
+  (grande image au-dessus, miniatures en grille) est faite en CSS par le parent.
+{%- endcomment -%}
+<div class="product-gallery-item">
+    <label class="product-gallery-thumb">
+        <input class="product-gallery-input" type="radio" name="product-gallery"/>
+        <img src="{{ image | url }}" alt="{{ image_alt }}" loading="lazy"/>
+    </label>
+    <figure class="product-gallery-slide">
+        <img src="{{ image | url }}" alt="{{ image_alt }}"/>
+        {%- if caption != blank %}
+        <figcaption>{{ caption }}</figcaption>
+        {%- endif %}
+    </figure>
+</div>

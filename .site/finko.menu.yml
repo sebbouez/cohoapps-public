@@ -1,0 +1,9 @@
+title: Introduction to Finko
+items:
+  - page: finko/index.md
+  - page: finko/getting-started.md
+  - page: finko/account-insights.md
+  - page: finko/export-account-statement.md
+  - page: finko/export-investment-report.md
+  - page: finko/onlinedata.md
+  - page: finko/split-operation.md

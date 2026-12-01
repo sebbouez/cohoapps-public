@@ -1,0 +1,16 @@
+title: Introduction to PageFabric
+items:
+  - page: pagefabric/index.md
+  - page: pagefabric/page-notes.md
+  - page: pagefabric/cookie-consent.md
+  - page: pagefabric/multilingual-website.md
+  - page: pagefabric/insert-extracts.md
+  - page: pagefabric/page-layouts-templates.md
+  - page: pagefabric/page-properties.md
+  - page: pagefabric/shortcuts.md
+  - page: pagefabric/create-new-site.md
+  - page: pagefabric/ui.md
+  - page: pagefabric/using-git.md
+  - page: pagefabric/visual-designer.md
+  - page: pagefabric/publish-website.md
+  - page: pagefabric/site-theme.md

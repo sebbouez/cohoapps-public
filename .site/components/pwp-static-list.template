@@ -1,0 +1,37 @@
+---
+label: Liste de téléchargements
+description: Liste des fichiers à télécharger d'un jeu de données (titre, version, date), filtrés et triés à la génération.
+category: Données
+icon: ArrowDownload
+body: none
+attributes:
+  source:
+    type: dataset
+    label: Jeu de données
+    required: true
+  conditions:
+    type: filter
+    label: Conditions
+    help: "Ex. : product=@page.meta.product"
+  sort:
+    type: text
+    label: Tri
+    help: "Ex. : date desc, title"
+  limit:
+    type: number
+    label: Nombre maximum
+    min: 1
+---
+{%- comment -%} Liste de fichiers à télécharger : jeu "download" (title, version, date, url). {%- endcomment -%}
+{%- if items.size > 0 -%}
+<div class="list-group my-3">
+{%- for item in items %}
+  <a class="list-group-item list-group-item-action d-flex align-items-center gap-3" href="{{ item.url | url }}" rel="noopener noreferrer">
+    <i class="bi bi-download fs-5"></i>
+    <span class="flex-grow-1">{{ item.title | default: item.url }}</span>
+    <span class="badge text-bg-secondary">{{ item.version }}</span>
+    <small class="text-muted">{{ item.date }}</small>
+  </a>
+{%- endfor %}
+</div>
+{%- endif -%}

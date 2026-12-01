@@ -1,0 +1,72 @@
+---
+label: Accueil, section produits
+description: Section thématique regroupant une famille de produits (Pro, Maison, Autres produits).
+category: Mise en page
+icon: Apps
+body: components
+children: [home-pro-product, home-card, home-other-product, home-showcase]
+attributes:
+  id:
+    type: text
+    label: Ancre (ex. pro, home, other)
+    advanced: true
+  kicker:
+    type: text
+    label: Surtitre de catégorie
+    required: true
+    prose: true
+  icon:
+    type: text
+    label: Icône Bootstrap (ex. bi-briefcase)
+    advanced: true
+  title:
+    type: text
+    label: Titre de la section
+    required: true
+    prose: true
+  description:
+    type: multiline
+    label: Description de la section
+    prose: true
+  tone:
+    type: enum
+    label: Ambiance de fond
+    options: [default, warm, subtle]
+    default: default
+  cols:
+    type: enum
+    label: Disposition des enfants
+    options: [1, 2]
+    default: 1
+preview:
+  layout: banner
+  title: "{kicker} — {title}"
+  text: "{description}"
+---
+{%- comment -%}
+  Conteneur d'une famille de produits sur la page d'accueil.
+  Lorsque cols="2", les cartes enfants sont placées dans une grille Bootstrap g-4.
+{%- endcomment -%}
+<section class="home-category-section home-category-{{ tone | default: 'default' }}"{% if id != blank %} id="{{ id }}"{% endif %}>
+    <div class="container-xl">
+        <div class="home-category-header">
+            <div class="home-category-kicker">
+                {%- if icon != blank %}<i class="bi {{ icon }}" aria-hidden="true"></i>{% endif -%}
+                <span>{{ kicker }}</span>
+            </div>
+            <h2 class="home-category-title">{{ title }}</h2>
+            {%- if description != blank %}
+            <p class="home-category-desc">{{ description }}</p>
+            {%- endif %}
+        </div>
+        {%- if cols == "2" %}
+        <div class="row g-4 align-items-stretch">
+            {{ body | raw }}
+        </div>
+        {%- else %}
+        <div class="home-category-stack">
+            {{ body | raw }}
+        </div>
+        {%- endif %}
+    </div>
+</section>

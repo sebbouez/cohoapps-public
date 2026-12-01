@@ -1,0 +1,7 @@
+title: PageFabric Developers Guide
+items:
+  - page: dev/pagefabric/_v2022.9.21.0/controls-library.md
+  - page: dev/pagefabric/_v2022.9.21.0/custom-searchservice.md
+  - page: dev/pagefabric/_v2022.9.21.0/taskpane-extensions.md
+  - page: dev/pagefabric/_v2022.9.21.0/taskpane-hooks.md
+  - page: dev/pagefabric/_v2022.9.21.0/webpackages.md

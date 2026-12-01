@@ -1,0 +1,77 @@
+---
+label: Plateforme de téléchargement
+description: Option de téléchargement pour un système d'exploitation ou un environnement spécifique.
+category: Produits
+icon: Laptop
+parent: downloadblock
+body: markdown
+attributes:
+  type:
+    type: enum
+    label: Type de plateforme
+    required: true
+    options:
+      - { value: windows, label: Windows }
+      - { value: linux, label: Linux }
+      - { value: macos, label: macOS }
+      - { value: web, label: Web }
+      - { value: android, label: Android }
+      - { value: ios, label: iOS }
+  text:
+    type: text
+    label: Libellé
+    prose: true
+  url:
+    type: link
+    label: URL de téléchargement
+  button-label:
+    type: text
+    label: Libellé du bouton
+    prose: true
+  status:
+    type: enum
+    label: Statut
+    options:
+      - { value: comingsoon, label: Bientôt disponible }
+      - { value: unsupported, label: Non pris en charge }
+  icon:
+    type: text
+    label: Icône personnalisée
+    advanced: true
+preview:
+  title: "{text}"
+---
+{%- comment -%}
+  <plateform type="windows" text="Windows Store" url="https://…" button-label="…" status="comingsoon|unsupported"> … </plateform>
+  Une plateforme d'un <downloadblock> ; son contenu est le texte affiché pour cette plateforme.
+{%- endcomment -%}
+{%- assign key = type | default: "" | downcase | strip -%}
+{%- case key -%}
+{%- when "windows", "win", "win32", "win64", "win-x64", "win-arm64" -%}{%- assign key = "windows" -%}{%- assign name = "Windows" -%}{%- assign glyph = "bi-windows" -%}
+{%- when "linux", "ubuntu", "debian", "linux-x64", "linux-arm64" -%}{%- assign key = "linux" -%}{%- assign name = "Linux" -%}{%- assign glyph = "bi-ubuntu" -%}
+{%- when "macos", "mac", "osx", "os-x", "darwin" -%}{%- assign key = "macos" -%}{%- assign name = "macOS" -%}{%- assign glyph = "bi-apple" -%}
+{%- when "web", "browser", "wasm" -%}{%- assign key = "web" -%}{%- assign name = "Web" -%}{%- assign glyph = "bi-globe2" -%}
+{%- when "android" -%}{%- assign name = "Android" -%}{%- assign glyph = "bi-android2" -%}
+{%- when "ios" -%}{%- assign name = "iOS" -%}{%- assign glyph = "bi-apple" -%}
+{%- else -%}{%- assign name = key | capitalize -%}{%- assign glyph = "bi-box-seam" -%}
+{%- endcase -%}
+{%- assign caption = text | default: label | default: name -%}
+{%- assign glyph = icon | default: glyph -%}
+{%- assign state = status | default: "" | downcase | replace: "-", "" -%}
+{%- assign has_body = false -%}
+{%- if body != blank %}{% assign has_body = true %}{% endif -%}
+<div class="doc-download-pane" data-download-pane data-download-platform="{{ key }}" data-download-label="{{ caption }}" data-download-icon="{{ glyph }}"{% if state == "unsupported" %} data-download-supported="false"{% endif %}>
+    <p class="doc-download-pane-title fw-semibold mb-2"><i class="bi {{ glyph }} me-1"></i>{{ caption }}</p>
+    {%- if state == "unsupported" %}
+    <p class="text-muted mb-0">This product is not available on this plateform</p>
+    {{ body | raw }}
+    {%- elsif state == "comingsoon" %}
+    {{ body | raw }}
+    <span class="badge text-bg-secondary">Coming soon</span>
+    {%- else %}
+    {{ body | raw }}
+    {%- if url != blank %}
+    <div class="mt-2"><a href="{{ url | url }}" class="btn {% if has_body %}btn-outline-primary{% else %}btn-primary{% endif %} btn-sm" target="_blank" rel="noopener noreferrer"><i class="bi {{ glyph }} me-1"></i>{{ button_label | default: caption }}</a></div>
+    {%- endif %}
+    {%- endif %}
+</div>

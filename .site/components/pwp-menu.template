@@ -1,0 +1,130 @@
+---
+label: Menu
+description: Affiche un menu du site selon différentes présentations.
+category: Navigation
+icon: Navigation
+body: none
+attributes:
+  source:
+    type: menu
+    label: Menu
+    required: true
+  folder:
+    type: text
+    label: Dossier
+    help: Sans fichier de menu, navigation automatique des pages de ce dossier (« zunie », « kb/vista »).
+  variant:
+    type: enum
+    label: Variante d'affichage
+    options:
+      - { value: navbar, label: Barre de navigation }
+      - { value: sidebar, label: Barre latérale }
+      - { value: versions, label: Sélecteur de versions }
+      - { value: footer, label: Pied de page }
+  title:
+    type: text
+    label: Titre
+    help: Remplace le titre du menu.
+    prose: true
+preview:
+  layout: chip
+  title: "{label} · {source}"
+---
+{%- comment -%}
+  <pwp-menu source="main.menu.yml" variant="navbar" />
+  <pwp-menu source="zunie.menu.yml" folder="zunie" variant="sidebar" /> : sans zunie.menu.yml, les pages du dossier zunie.
+  variant : navbar (barre du haut), sidebar (menu de section), versions (sélecteur de version),
+            footer (liens du pied de page) ; sans variant, une liste imbriquée.
+{%- endcomment -%}
+{%- if variant == "navbar" -%}
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    {%- for item in menu.items %}
+    {%- if item.children.size > 0 %}
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle{% if item.is_open %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ item.title }}</a>
+        <ul class="dropdown-menu shadow">
+            {%- for child in item.children %}
+            <li><a class="dropdown-item{% if child.is_active %} active{% endif %}" href="{{ child.url }}"{% if child.is_external %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a></li>
+            {%- endfor %}
+        </ul>
+    </li>
+    {%- else %}
+    <li class="nav-item">
+        <a class="nav-link{% if item.is_active %} active{% endif %}" href="{{ item.url }}"{% if item.is_external %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+</ul>
+{%- elsif variant == "sidebar" -%}
+<div class="d-none d-lg-flex align-items-center justify-content-between mb-3">
+    <span class="doc-sidebar-title">{{ menu.title }}</span>
+</div>
+<nav class="doc-nav" aria-label="{{ menu.title }}">
+    <ul class="nav flex-column doc-nav-list">
+        {%- for item in menu.items %}
+        {%- if item.children.size > 0 %}
+        {%- assign expanded = false -%}
+        {%- if item.is_open or item.is_active %}{% assign expanded = true %}{% endif %}
+        <li class="nav-item doc-nav-group mb-1">
+            <button class="doc-tree-toggle d-flex align-items-center w-100" type="button" data-bs-toggle="collapse" data-bs-target="#navGroup_{{ forloop.index }}" aria-expanded="{{ expanded }}" aria-controls="navGroup_{{ forloop.index }}">
+                <i class="bi bi-chevron-right doc-tree-chevron me-2"></i>
+                <span>{{ item.title }}</span>
+            </button>
+            <div class="collapse{% if expanded %} show{% endif %}" id="navGroup_{{ forloop.index }}">
+                <ul class="nav flex-column doc-nav-sublist">
+                    {%- for child in item.children %}
+                    <li class="nav-item">
+                        <a class="nav-link{% if child.is_active %} active{% endif %}" href="{{ child.url }}"{% if child.is_active %} aria-current="page"{% endif %}>{{ child.title }}</a>
+                    </li>
+                    {%- endfor %}
+                </ul>
+            </div>
+        </li>
+        {%- else %}
+        <li class="nav-item">
+            <a class="nav-link{% if item.is_active %} active{% endif %}" href="{{ item.url }}"{% if item.is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+        {%- endif %}
+        {%- endfor %}
+    </ul>
+</nav>
+{%- elsif variant == "versions" -%}
+{%- if menu.items.size > 0 %}
+<div class="doc-version-switcher mb-3">
+    <label for="docVersionSelect" class="form-label small text-muted mb-1 d-flex align-items-center">
+        <i class="bi bi-tag me-1 text-primary"></i>{{ menu.title }}
+    </label>
+    <select id="docVersionSelect" class="form-select form-select-sm doc-version-select">
+        {%- for item in menu.items %}
+        <option value="{{ item.url }}"{% if item.is_active %} selected="selected"{% endif %}>{{ item.title }}</option>
+        {%- endfor %}
+    </select>
+</div>
+{%- endif %}
+{%- elsif variant == "footer" -%}
+<div class="d-inline-flex flex-column align-items-center align-items-md-end">
+    {%- for item in menu.items %}
+    <a href="{{ item.url }}" class="footer-link text-decoration-none">{{ item.title }}</a>
+    {%- endfor %}
+</div>
+{%- else -%}
+<nav class="site-menu"{% if menu.title != blank %} aria-label="{{ menu.title }}"{% endif %}>
+    {%- if menu.show_title and menu.title != blank %}
+    <p class="site-menu-title">{{ menu.title }}</p>
+    {%- endif %}
+    <ul>
+        {%- for item in menu.items %}
+        <li>
+            {%- if item.url == "" %}<span>{{ item.title }}</span>{% else %}<a href="{{ item.url }}"{% if item.is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endif %}
+            {%- if item.children.size > 0 %}
+            <ul>
+                {%- for child in item.children %}
+                <li><a href="{{ child.url }}"{% if child.is_active %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                {%- endfor %}
+            </ul>
+            {%- endif %}
+        </li>
+        {%- endfor %}
+    </ul>
+</nav>
+{%- endif -%}

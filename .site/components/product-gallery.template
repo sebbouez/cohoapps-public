@@ -1,0 +1,43 @@
+---
+label: Produit, galerie de captures
+description: Grande capture en haut et une rangée de miniatures en dessous ; cliquer une miniature l'affiche en grand.
+category: Produits
+icon: Images
+body: components
+children: [product-gallery-item]
+attributes:
+  cols:
+    type: enum
+    label: Miniatures par ligne
+    options: [3, 4, 5, 6]
+    default: 4
+  tone:
+    type: text
+    label: Couleur du panneau (blue, violet, green, gray)
+    default: gray
+    advanced: true
+  gallery-label:
+    type: text
+    label: Nom de la galerie (lecteurs d'écran)
+    default: Screenshots
+    prose: true
+    advanced: true
+  class:
+    type: text
+    label: Classes CSS
+    advanced: true
+preview:
+  title: "{label} · {cols} miniatures par ligne"
+---
+{%- comment -%}
+  <product-gallery cols="4" tone="gray">
+    <product-gallery-item image="/images/zunie/nowplaying.png" image-alt="Now playing" caption="…"></product-gallery-item>
+    …
+  </product-gallery>
+  Sans JavaScript : chaque miniature est un bouton radio, et :has() affiche en grand la capture cochée
+  (la première tant qu'aucune ne l'est). Le <form> isole le groupe de radios, ce qui permet plusieurs
+  galeries sur une même page. Flèches gauche/droite au clavier pour passer d'une capture à l'autre.
+{%- endcomment -%}
+<form class="product-gallery home-tone-{{ tone | default: "gray" }}{% if class != blank %} {{ class }}{% endif %}" style="--product-gallery-cols: {{ cols | default: "4" }}" role="radiogroup" aria-label="{{ gallery_label | default: "Screenshots" }}">
+    {{ body | raw }}
+</form>

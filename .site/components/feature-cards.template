@@ -1,0 +1,31 @@
+---
+label: Grille de cartes
+category: Mise en page
+icon: Grid
+body: components
+children: [feature-card]
+attributes:
+  cols:
+    type: enum
+    label: Colonnes
+    options: [1, 2, 3, 4]
+    default: 4
+  class: { type: text, label: Classes CSS, advanced: true }
+preview:
+  title: "{label} · {cols} colonnes"
+---
+{%- comment -%}
+  <feature-cards cols="4"> … des <feature-card> … </feature-cards>
+{%- endcomment -%}
+{%- assign columns = cols | default: "4" | append: "" -%}
+{%- case columns -%}
+{%- when "1" -%}{%- assign grid = "row-cols-1" -%}
+{%- when "2" -%}{%- assign grid = "row-cols-1 row-cols-md-2" -%}
+{%- when "3" -%}{%- assign grid = "row-cols-1 row-cols-md-2 row-cols-lg-3" -%}
+{%- else -%}{%- assign grid = "row-cols-1 row-cols-md-2 row-cols-lg-4" -%}
+{%- endcase -%}
+<div class="container-lg px-0 mx-0 w-100{% if class != blank %} {{ class }}{% endif %}">
+    <div class="row g-2 {{ grid }}">
+        {{ body | raw }}
+    </div>
+</div>

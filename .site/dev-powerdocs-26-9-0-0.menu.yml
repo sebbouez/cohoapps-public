@@ -1,0 +1,12 @@
+title: PowerDocs Developers Guide
+items:
+  - page: dev/powerdocs/_26.9.0.0/index.md
+  - page: dev/powerdocs/_26.9.0.0/editor.md
+  - page: dev/powerdocs/_26.9.0.0/env.md
+  - page: dev/powerdocs/_26.9.0.0/extensionContext.md
+  - page: dev/powerdocs/_26.9.0.0/documentDom.md
+  - page: dev/powerdocs/_26.9.0.0/markdown.md
+  - page: dev/powerdocs/_26.9.0.0/pdfRenderer.md
+  - page: dev/powerdocs/_26.9.0.0/pipeline.md
+  - page: dev/powerdocs/_26.9.0.0/selectionContext.md
+  - page: dev/powerdocs/_26.9.0.0/templates.md

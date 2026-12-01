@@ -1,0 +1,109 @@
+---
+label: Informations sur le produit
+description: Affiche le statut de développement, les langues disponibles et les plateformes supportées.
+category: Produits
+icon: Info
+body: none
+attributes:
+  status:
+    type: enum
+    label: Statut
+    options:
+      - { value: ActiveDev, label: En développement actif }
+      - { value: preview, label: Préversion }
+      - { value: alpha, label: Alpha }
+      - { value: beta, label: Bêta }
+      - { value: stable, label: Version stable }
+      - { value: maintenance, label: Maintenance }
+      - { value: deprecated, label: Obsolète }
+      - { value: archived, label: Archivé }
+  languages:
+    type: text
+    label: Langues disponibles
+    help: "Liste des codes de langue séparés par des points-virgules (ex. FR;EN;IT;ES)."
+  plateforms:
+    type: text
+    label: Plateformes supportées
+    help: "Liste des plateformes supportées séparées par des points-virgules (ex. WINDOWS;LINUX)."
+  platforms:
+    type: text
+    label: Plateformes (alias)
+    advanced: true
+preview:
+  layout: card
+  title: "{label}"
+  text: "{status}"
+---
+{%- comment -%}
+  <productinfo status="ActiveDev" languages="FR;EN;IT;ES" plateforms="WINDOWS;LINUX" />
+{%- endcomment -%}
+{%- assign state = status | default: "" | downcase | strip -%}
+{%- case state -%}
+{%- when "activedev", "activedevelopment", "indevelopment", "in_dev", "dev" -%}{%- assign state_text = "Currently in active development." -%}{%- assign state_icon = "bi-gear-wide-connected" -%}
+{%- when "preview", "inpreview" -%}{%- assign state_text = "Currently in preview." -%}{%- assign state_icon = "bi-stars" -%}
+{%- when "alpha", "in_alpha" -%}{%- assign state_text = "Currently in alpha." -%}{%- assign state_icon = "bi-stars" -%}
+{%- when "beta", "in_beta" -%}{%- assign state_text = "Currently in beta." -%}{%- assign state_icon = "bi-stars" -%}
+{%- when "stable", "release", "released", "production", "ga" -%}{%- assign state_text = "Stable release." -%}{%- assign state_icon = "bi-check-circle" -%}
+{%- when "maintenance" -%}{%- assign state_text = "In maintenance mode." -%}{%- assign state_icon = "bi-info-circle" -%}
+{%- when "deprecated" -%}{%- assign state_text = "Deprecated." -%}{%- assign state_icon = "bi-exclamation-triangle" -%}
+{%- when "archived" -%}{%- assign state_text = "Archived." -%}{%- assign state_icon = "bi-exclamation-triangle" -%}
+{%- else -%}{%- assign state_text = status -%}{%- assign state_icon = "bi-info-circle" -%}
+{%- endcase -%}
+{%- capture language_names -%}
+{%- assign codes = languages | default: "" | upcase | split: ";" -%}
+{%- for code in codes -%}
+{%- assign c = code | strip -%}
+{%- unless forloop.first %}, {% endunless -%}
+{%- case c -%}
+{%- when "FR" -%}French
+{%- when "EN" -%}English
+{%- when "IT" -%}Italian
+{%- when "ES" -%}Spanish
+{%- when "DE" -%}German
+{%- when "PT" -%}Portuguese
+{%- when "NL" -%}Dutch
+{%- when "PL" -%}Polish
+{%- when "RO" -%}Romanian
+{%- when "RU" -%}Russian
+{%- when "SV" -%}Swedish
+{%- when "DA" -%}Danish
+{%- when "NO" -%}Norwegian
+{%- when "FI" -%}Finnish
+{%- when "HU" -%}Hungarian
+{%- when "EL" -%}Greek
+{%- when "ZH" -%}Chinese
+{%- when "JA" -%}Japanese
+{%- when "KO" -%}Korean
+{%- when "AR" -%}Arabic
+{%- else -%}{{ c }}
+{%- endcase -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- capture platform_names -%}
+{%- assign codes = plateforms | default: platforms | default: "" | upcase | split: ";" -%}
+{%- for code in codes -%}
+{%- assign c = code | strip -%}
+{%- unless forloop.first %}, {% endunless -%}
+{%- case c -%}
+{%- when "WINDOWS", "WIN" -%}Windows
+{%- when "LINUX", "UBUNTU", "DEBIAN" -%}Linux
+{%- when "MACOS", "MAC", "OSX" -%}macOS
+{%- when "WEB", "BROWSER" -%}Web
+{%- when "ANDROID" -%}Android
+{%- when "IOS" -%}iOS
+{%- when "CROSSPLATFORM", "ALL" -%}Cross-platform
+{%- else -%}{{ c | capitalize }}
+{%- endcase -%}
+{%- endfor -%}
+{%- endcapture -%}
+<div class="doc-product-info my-3 p-3 rounded">
+    {%- if state_text != blank %}
+    <div class="doc-product-info-item doc-product-info-status mb-2 d-flex align-items-center"><i class="bi {{ state_icon }} me-2 text-primary"></i><span>{{ state_text }}</span></div>
+    {%- endif %}
+    {%- if language_names != blank %}
+    <div class="doc-product-info-item doc-product-info-languages mb-2 d-flex align-items-center"><i class="bi bi-translate me-2 text-primary"></i><span>Available in {{ language_names }}</span></div>
+    {%- endif %}
+    {%- if platform_names != blank %}
+    <div class="doc-product-info-item doc-product-info-platforms d-flex align-items-center"><i class="bi bi-laptop me-2 text-primary"></i><span>For {{ platform_names }}</span></div>
+    {%- endif %}
+</div>

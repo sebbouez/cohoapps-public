@@ -1,0 +1,36 @@
+title: Vista Developers Guide
+items:
+  - title: File specifications
+    items:
+      - page: dev/vista/_26.9.0.0/filemodel/index.md
+      - page: dev/vista/_26.9.0.0/filemodel/arrowheadtype-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/badgesposition-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/badgetype-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/color-class.md
+      - page: dev/vista/_26.9.0.0/filemodel/connectionstyle-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/datasource-specs.md
+      - page: dev/vista/_26.9.0.0/filemodel/type-specs.md
+      - page: dev/vista/_26.9.0.0/filemodel/page-specs.md
+      - page: dev/vista/_26.9.0.0/filemodel/linestyle-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/markertype-enum.md
+      - page: dev/vista/_26.9.0.0/filemodel/meta-specs.md
+      - page: dev/vista/_26.9.0.0/filemodel/stencil-fill.md
+      - page: dev/vista/_26.9.0.0/filemodel/theme-specs.md
+      - page: dev/vista/_26.9.0.0/filemodel/thickness-class.md
+  - title: Formulas specifications
+    items:
+      - page: dev/vista/_26.9.0.0/formulas/index.md
+  - title: Scripts & Macros
+    items:
+      - page: dev/vista/_26.9.0.0/macros/index.md
+      - page: dev/vista/_26.9.0.0/macros/module-console.md
+      - page: dev/vista/_26.9.0.0/macros/module-document.md
+      - page: dev/vista/_26.9.0.0/macros/module-http.md
+      - page: dev/vista/_26.9.0.0/macros/interface-httpresponse.md
+      - page: dev/vista/_26.9.0.0/macros/module-perf.md
+      - page: dev/vista/_26.9.0.0/macros/interface-selection.md
+      - page: dev/vista/_26.9.0.0/macros/interface-shape.md
+      - page: dev/vista/_26.9.0.0/macros/module-ui.md
+  - title: Query language
+    items:
+      - page: dev/vista/_26.9.0.0/queries/index.md

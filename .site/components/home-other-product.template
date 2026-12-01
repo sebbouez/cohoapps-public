@@ -1,0 +1,94 @@
+---
+label: Accueil, autre produit / archive
+description: Carte horizontale sobre pour présenter un produit secondaire ou qui n'est plus développé (ex. PageFabric).
+category: Produits
+icon: Info
+parent: home-section
+body: text
+bodyLabel: Description
+attributes:
+  kicker:
+    type: text
+    label: Nom du produit
+    required: true
+    prose: true
+  badge:
+    type: text
+    label: Statut (ex. No longer developed)
+    prose: true
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  image:
+    type: image
+    label: Illustration ou capture
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+    advanced: true
+  link-text:
+    type: text
+    label: Lien principal (texte)
+    default: Discover
+    prose: true
+  link-url:
+    type: link
+    label: Lien principal (URL)
+  link2-text:
+    type: text
+    label: Lien secondaire (texte)
+    prose: true
+  link2-url:
+    type: link
+    label: Lien secondaire (URL)
+preview:
+  layout: banner
+  title: "{kicker} — {title}"
+  text: "{body}"
+  image: "{image}"
+---
+{%- comment -%}
+  Carte horizontale compacte dédiée aux autres produits ou logiciels historiques toujours disponibles.
+{%- endcomment -%}
+<article class="home-other-card">
+    <div class="row g-0 align-items-center">
+        {%- if image != blank %}
+        <div class="col-12 col-md-5 col-lg-4">
+            <div class="home-other-art">
+                <img src="{{ image | url }}" alt="{{ image_alt | default: kicker }}" class="home-other-art-img" loading="lazy"/>
+            </div>
+        </div>
+        {%- endif %}
+        <div class="col-12{% if image != blank %} col-md-7 col-lg-8{% endif %}">
+            <div class="home-other-body">
+                <div class="home-product-meta mb-2">
+                    <span class="home-product-name">{{ kicker }}</span>
+                    {%- if badge != blank %}
+                    <span class="home-badge-archived"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>{{ badge }}</span>
+                    {%- endif %}
+                </div>
+
+                <h3 class="home-other-heading">{{ title }}</h3>
+
+                {%- if body != blank %}
+                <p class="home-other-desc">{{ body | raw }}</p>
+                {%- endif %}
+
+                <div class="home-other-actions">
+                    {%- if link_url != blank %}
+                    <a href="{{ link_url | url }}" class="btn btn-outline-primary btn-sm home-other-btn">
+                        <span>{{ link_text | default: "Discover" }}</span>
+                        <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                    {%- endif %}
+                    {%- if link2_url != blank %}
+                    <a href="{{ link2_url | url }}" class="home-card-secondary-link">{{ link2_text }}</a>
+                    {%- endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</article>

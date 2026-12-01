@@ -1,0 +1,68 @@
+---
+label: Carte nouveautés d'accueil
+description: Grande carte de présentation pour mettre en avant une nouveauté sur la page d'accueil.
+category: Mise en page
+icon: News
+body: text
+bodyLabel: Description
+attributes:
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  image:
+    type: image
+    label: Image
+  image-alt:
+    type: text
+    label: Texte alternatif
+    prose: true
+  image-right:
+    type: bool
+    label: Image à droite
+  docs-url:
+    type: link
+    label: Lien vers la documentation
+  changelog-url:
+    type: link
+    label: Lien vers le journal des modifications
+preview:
+  layout: banner
+  title: "{title}"
+  text: "{body}"
+  image: "{image}"
+---
+{%- comment -%}
+  <home-hero-card title="What's new" image="/images/v26.10.png" image-alt="…" image-right="true"
+                  docs-url="updates/index.md" changelog-url="…"> description </home-hero-card>
+{%- endcomment -%}
+{%- capture picture %}
+            <div class="col-12 col-lg-6">
+                <div class="d-flex justify-content-center align-items-center">
+                    <img src="{{ image | url }}" alt="{{ image_alt | default: title }}" class="img-fluid rounded-3 w-100 coho-home-hero-card-img"/>
+                </div>
+            </div>
+{%- endcapture -%}
+<div class="container-lg mb-5">
+    <div class="coho-home-hero-card mb-3">
+        <div class="row align-items-center g-0">
+            {%- unless image_right == "true" %}{{ picture | raw }}{% endunless %}
+            <div class="col-12 col-lg-6">
+                <div class="product-card-content">
+                    <h2>{{ title }}</h2>
+                    <p class="product-card-desc flex-grow-1 mb-4">{{ body | raw }}</p>
+                    <div class="mt-auto d-flex flex-wrap align-items-center gap-2">
+                        {%- if docs_url != blank %}
+                        <a href="{{ docs_url | url }}" class="btn btn-primary d-inline-flex align-items-center gap-2"><span>Read more</span><i class="bi bi-arrow-right"></i></a>
+                        {%- endif %}
+                        {%- if changelog_url != blank %}
+                        <a href="{{ changelog_url | url }}" class="btn btn-outline-primary">Product updates</a>
+                        {%- endif %}
+                    </div>
+                </div>
+            </div>
+            {%- if image_right == "true" %}{{ picture | raw }}{% endif %}
+        </div>
+    </div>
+</div>

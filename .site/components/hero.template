@@ -1,0 +1,35 @@
+---
+label: Bannière d'en-tête
+description: Bandeau de titre avec texte d'introduction pour page pleine largeur.
+category: Mise en page
+icon: Ribbon
+body: text
+bodyLabel: Texte d'introduction
+attributes:
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  description:
+    type: multiline
+    label: Description
+    prose: true
+preview:
+  layout: banner
+  title: "{title}"
+  text: "{body}"
+---
+{%- comment -%}
+  <hero title="Welcome"> texte d'introduction </hero> : bandeau de titre d'une page pleine largeur.
+{%- endcomment -%}
+<div class="coho-hero mb-4">
+    <div class="container-lg">
+        <h1 class="h3 fw-bold mb-2">{{ title }}</h1>
+        {%- if description != blank %}
+        <p class="text-muted mb-0">{{ description }}</p>
+        {%- elsif body != blank %}
+        <p class="text-muted mb-0">{{ body | raw }}</p>
+        {%- endif %}
+    </div>
+</div>

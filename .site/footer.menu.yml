@@ -1,0 +1,8 @@
+title: Legal
+items:
+  - title: Privacy
+    page: about/privacy.md
+  - title: Software License Agreement
+    page: about/license.md
+  - title: Open Source Acknowledgments
+    page: about/thirdparty.md

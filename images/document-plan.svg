@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="380"
+   height="240"
+   viewBox="0 0 380.00 240.00"
+   enable-background="new 0 0 380.00 240.00"
+   xml:space="preserve"
+   id="svg623"
+   sodipodi:docname="document-plan.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs627" /><sodipodi:namedview
+   id="namedview625"
+   pagecolor="#ffffff"
+   bordercolor="#cccccc"
+   borderopacity="1"
+   inkscape:showpageshadow="0"
+   inkscape:pageopacity="1"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="4.1"
+   inkscape:cx="160.85366"
+   inkscape:cy="120.36585"
+   inkscape:window-width="3392"
+   inkscape:window-height="1347"
+   inkscape:window-x="0"
+   inkscape:window-y="0"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="svg623" />
+	<!-- Background -->
+	<rect
+   x="0"
+   y="0"
+   fill="#E2E2E2"
+   fill-opacity="1"
+   stroke-width="0.2"
+   stroke-linejoin="round"
+   width="380"
+   height="240"
+   id="rect571"
+   style="fill:#e0effd;fill-opacity:1" />
+
+	<!-- Multi-page stack (Back sheet) -->
+	<g
+   transform="translate(68, 38)"
+   id="g575">
+		<rect
+   x="0"
+   y="0"
+   width="130"
+   height="160"
+   rx="6"
+   fill="#F4F4F4"
+   stroke="#D0D0D0"
+   stroke-width="1"
+   id="rect573" />
+	</g>
+
+	<!-- Multi-page stack (Middle sheet) -->
+	<g
+   transform="translate(80, 44)"
+   id="g579">
+		<rect
+   x="0"
+   y="0"
+   width="130"
+   height="160"
+   rx="6"
+   fill="#FAFAFA"
+   stroke="#D0D0D0"
+   stroke-width="1"
+   id="rect577" />
+	</g>
+
+	<!-- Front Main Document Sheet -->
+	<g
+   transform="translate(92, 50)"
+   id="g603">
+		<rect
+   x="0"
+   y="0"
+   width="130"
+   height="160"
+   rx="6"
+   fill="#FFFFFF"
+   stroke="#CCCCCC"
+   stroke-width="1"
+   filter="drop-shadow(0px 3px 6px rgba(0,0,0,0.12))"
+   id="rect581" />
+		<!-- Folded top-right corner -->
+		
+
+		<!-- Header line -->
+		<line
+   x1="16"
+   y1="20"
+   x2="80"
+   y2="20"
+   stroke="#444444"
+   stroke-width="4"
+   stroke-linecap="round"
+   id="line585" />
+
+		<!-- Hierarchical / Document Plan Tree items -->
+		<!-- Chapter 1 -->
+		<rect
+   x="16"
+   y="38"
+   width="6"
+   height="6"
+   rx="1.5"
+   fill="#C42929"
+   id="rect587" />
+		<line
+   x1="28"
+   y1="41"
+   x2="105"
+   y2="41"
+   stroke="#555555"
+   stroke-width="3"
+   stroke-linecap="round"
+   id="line589" />
+
+		<!-- Sub-section 1.1 -->
+		<line
+   x1="28"
+   y1="56"
+   x2="95"
+   y2="56"
+   stroke="#999999"
+   stroke-width="2.5"
+   stroke-linecap="round"
+   id="line591" />
+		<line
+   x1="28"
+   y1="70"
+   x2="90"
+   y2="70"
+   stroke="#999999"
+   stroke-width="2.5"
+   stroke-linecap="round"
+   id="line593" />
+
+		<!-- Chapter 2 -->
+		<rect
+   x="16"
+   y="86"
+   width="6"
+   height="6"
+   rx="1.5"
+   fill="#0096FF"
+   id="rect595" />
+		<line
+   x1="28"
+   y1="89"
+   x2="105"
+   y2="89"
+   stroke="#555555"
+   stroke-width="3"
+   stroke-linecap="round"
+   id="line597" />
+
+		<!-- Sub-section 2.1 -->
+		<line
+   x1="28"
+   y1="104"
+   x2="100"
+   y2="104"
+   stroke="#999999"
+   stroke-width="2.5"
+   stroke-linecap="round"
+   id="line599" />
+		<line
+   x1="28"
+   y1="118"
+   x2="85"
+   y2="118"
+   stroke="#999999"
+   stroke-width="2.5"
+   stroke-linecap="round"
+   id="line601" />
+	</g>
+
+	<!-- Compilation / Publishing Badge (PDF Document Plan) -->
+	<g
+   transform="translate(210, 102)"
+   id="g621">
+		<!-- Card container -->
+		<rect
+   x="0"
+   y="0"
+   width="126"
+   height="74"
+   rx="8"
+   fill="#FFFFFF"
+   stroke="#C42929"
+   stroke-width="2.5"
+   filter="drop-shadow(0px 3px 6px rgba(0,0,0,0.18))"
+   id="rect605"
+   style="stroke:#294dc4;stroke-opacity:1" />
+		
+		<!-- Header bar -->
+		<path
+   d="M 0,8 Q 0,0 8,0 L 118,0 Q 126,0 126,8 L 126,24 L 0,24 Z"
+   fill="#C42929"
+   id="path607"
+   style="fill:#294dc4;fill-opacity:1" />
+		<!-- Header text -->
+		<text
+   x="63"
+   y="16.5"
+   fill="#FFFFFF"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+   font-size="11"
+   font-weight="bold"
+   text-anchor="middle"
+   letter-spacing="1"
+   id="text609">PDF PLAN</text>
+
+		<!-- PDF File Icon -->
+		<g
+   transform="translate(14, 34)"
+   id="g615">
+			<!-- Small page icon -->
+			<path
+   d="M 2,0 L 18,0 L 24,6 L 24,26 L 2,26 Z"
+   fill="#C42929"
+   fill-opacity="0.12"
+   stroke="#C42929"
+   stroke-width="1.8"
+   stroke-linejoin="round"
+   id="path611" />
+			<text
+   x="13"
+   y="18"
+   fill="#C42929"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+   font-size="9"
+   font-weight="900"
+   text-anchor="middle"
+   id="text613">PDF</text>
+		</g>
+
+		<!-- Plan Title & details -->
+		<text
+   x="46"
+   y="47"
+   fill="#C42929"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+   font-size="13"
+   font-weight="bold"
+   id="text617">COMPILE</text>
+		<text
+   x="46"
+   y="61"
+   fill="#666666"
+   font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+   font-size="9.5"
+   font-weight="600"
+   letter-spacing="0.5"
+   id="text619">MULTI-FILE</text>
+	</g>
+</svg>

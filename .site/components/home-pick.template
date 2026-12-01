@@ -1,0 +1,49 @@
+---
+label: Choix du sélecteur
+description: Une case du sélecteur de produits de la page d'accueil.
+category: Mise en page
+icon: CheckboxChecked
+parent: home-hero
+attributes:
+  title:
+    type: text
+    label: Ce que l'on veut faire
+    required: true
+    prose: true
+  product:
+    type: text
+    label: Produit
+    required: true
+    prose: true
+  url:
+    type: link
+    label: Lien
+  icon:
+    type: text
+    label: Icône Bootstrap (ex. bi-diagram-3)
+    advanced: true
+  tag:
+    type: text
+    label: Catégorie courte (ex. Pro, Home)
+    prose: true
+  archived:
+    type: bool
+    label: Produit qui n'est plus développé
+preview:
+  layout: card
+  title: "{product}"
+  text: "{title}"
+---
+{%- comment -%}
+  Case cliquable à l'intérieur du sélecteur rapide de <home-hero>.
+{%- endcomment -%}
+<a class="home-pick{% if archived == "true" %} home-pick-old{% endif %}" href="{{ url | url }}">
+    {%- if icon != blank or tag != blank %}
+    <span class="home-pick-top">
+        {%- if icon != blank %}<i class="bi {{ icon }} home-pick-icon" aria-hidden="true"></i>{% endif %}
+        {%- if tag != blank %}<em class="home-pick-tag">{{ tag }}</em>{% endif %}
+    </span>
+    {%- endif %}
+    <span class="home-pick-action">{{ title }}</span>
+    <strong>{{ product }}</strong>
+</a>

@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   width="380"
+   height="240"
+   viewBox="0 0 380.00 240.00"
+   enable-background="new 0 0 380.00 240.00"
+   xml:space="preserve"
+   id="svg5078"
+   sodipodi:docname="vista-spotlight.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs5082" /><sodipodi:namedview
+   id="namedview5080"
+   pagecolor="#ffffff"
+   bordercolor="#cccccc"
+   borderopacity="1"
+   inkscape:showpageshadow="0"
+   inkscape:pageopacity="1"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="false"
+   inkscape:zoom="4.1"
+   inkscape:cx="175.4878"
+   inkscape:cy="120.12195"
+   inkscape:window-width="3392"
+   inkscape:window-height="1347"
+   inkscape:window-x="0"
+   inkscape:window-y="0"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="g5076" />
+	<!-- Background bleu clair -->
+	<rect
+   x="0"
+   y="0"
+   fill="#EBF3FB"
+   fill-opacity="1"
+   stroke-width="0.2"
+   stroke-linejoin="round"
+   width="380"
+   height="240"
+   id="rect4962" />
+
+	<!-- Conteneur diagramme Spotlight -->
+	<g
+   transform="translate(35,24)"
+   id="g5076">
+		<!-- Canvas diagramme -->
+		<rect
+   x="0"
+   y="0"
+   width="310"
+   height="192"
+   rx="8"
+   fill="#ffffff"
+   stroke="#b9d7f5"
+   stroke-width="1.2"
+   filter="drop-shadow(0px 3px 6px rgba(0,0,0,0.10))"
+   id="rect4964" />
+
+		<!-- Grille d'arrière-plan -->
+		<defs
+   id="defs4974">
+			<pattern
+   id="grid-spotlight"
+   width="20"
+   height="20"
+   patternUnits="userSpaceOnUse">
+				<path
+   d="M 20 0 L 0 0 0 20"
+   fill="none"
+   stroke="#F1F5F9"
+   stroke-width="1"
+   id="path4966" />
+			</pattern>
+			<!-- Dégradé du chemin critique spotlight -->
+			<linearGradient
+   id="glowRed"
+   x1="0"
+   y1="0"
+   x2="1"
+   y2="0">
+				<stop
+   offset="0%"
+   stop-color="#FF8A80"
+   stop-opacity="0.8"
+   id="stop4969" />
+				<stop
+   offset="100%"
+   stop-color="#D32F2F"
+   stop-opacity="1"
+   id="stop4971" />
+			</linearGradient>
+		</defs>
+		<rect
+   x="1"
+   y="1"
+   width="308"
+   height="190"
+   rx="7"
+   fill="url(#grid-spotlight)"
+   id="rect4976" />
+
+		<!-- 1. Formes atténuées / non reliées au chemin critique (dimmed shapes) -->
+		<!-- Forme atténuée en haut à droite -->
+		<g
+   transform="translate(230,25)"
+   opacity="0.32"
+   id="g4982">
+			<rect
+   x="0"
+   y="0"
+   width="56"
+   height="38"
+   rx="5"
+   fill="#f1f5f9"
+   stroke="#94a3b8"
+   stroke-width="1.2"
+   id="rect4978" />
+			<text
+   x="28"
+   y="23"
+   fill="#64748b"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8px"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text4980">Azure VM</text>
+		</g>
+
+		<!-- Forme atténuée en bas à droite -->
+		<g
+   transform="translate(230,132)"
+   opacity="0.32"
+   id="g4988">
+			<rect
+   x="0"
+   y="0"
+   width="56"
+   height="38"
+   rx="5"
+   fill="#f1f5f9"
+   stroke="#94a3b8"
+   stroke-width="1.2"
+   id="rect4984" />
+			<text
+   x="28"
+   y="23"
+   fill="#64748b"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8px"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text4986">Functions</text>
+		</g>
+
+		<!-- Liens atténués (dimmed connections) -->
+		<path
+   d="M 175,70 230,44"
+   fill="none"
+   stroke="#cbd5e1"
+   stroke-width="1.2"
+   stroke-dasharray="3, 3"
+   opacity="0.35"
+   id="path4990" />
+		<path
+   d="m 175,94 55,57"
+   fill="none"
+   stroke="#cbd5e1"
+   stroke-width="1.2"
+   stroke-dasharray="3, 3"
+   opacity="0.35"
+   id="path4992" />
+
+		<!-- 2. CHEMIN CRITIQUE SPOTLIGHT MIS EN SURBRILLANCE ROUGE -->
+		<!-- Halo lumineux derrière les relations critiques -->
+		<path
+   d="m 68,52 v 44 h 58"
+   fill="none"
+   stroke="#ffcdd2"
+   stroke-width="10"
+   stroke-linecap="round"
+   stroke-linejoin="round"
+   id="path4994" />
+		<path
+   d="M 68,140 V 96"
+   fill="none"
+   stroke="#ffcdd2"
+   stroke-width="10"
+   stroke-linecap="round"
+   id="path4996" />
+		<path
+   d="M 126.37555,96 H 229.58606"
+   fill="none"
+   stroke="#ffcdd2"
+   stroke-width="10.3687"
+   stroke-linecap="round"
+   id="path4998" />
+
+		<!-- Lignes de relations critiques (flèches rouges) -->
+		<path
+   d="m 68,52 v 44 h 58"
+   fill="none"
+   stroke="#d32f2f"
+   stroke-width="2.5"
+   stroke-linejoin="round"
+   id="path5000" />
+		<path
+   d="M 68,140 V 96"
+   fill="none"
+   stroke="#d32f2f"
+   stroke-width="2.5"
+   id="path5002" />
+		<path
+   d="m 126,96 h 96"
+   fill="none"
+   stroke="#d32f2f"
+   stroke-width="2.5"
+   id="path5004" />
+		<!-- Flèche d'impact vers API Gateway -->
+		<polygon
+   points="126,100 126,92 134,96 "
+   fill="#d32f2f"
+   id="polygon5006" />
+		<polygon
+   points="222,100 222,92 230,96 "
+   fill="#d32f2f"
+   id="polygon5008" />
+
+		<!-- 3. Formes critiques sur le chemin -->
+		<!-- Nœud 1 : Client / App (Haut gauche) -->
+		<g
+   transform="translate(-57.479992,22.223326)"
+   id="g5018">
+			<!-- Bounding box de sélection rouge Vista Spotlight -->
+			
+			<rect
+   x="99"
+   y="0"
+   width="52"
+   height="30"
+   rx="4"
+   fill="#ffffff"
+   stroke="#0078d4"
+   stroke-width="1.5"
+   id="rect5012" />
+			
+			<text
+   x="116.7262"
+   y="18"
+   fill="#1e293b"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5px"
+   font-weight="bold"
+   id="text5016">Web</text>
+		</g>
+
+		<!-- Nœud 2 : User / Consumer (Bas gauche) -->
+		<g
+   transform="translate(40.127697,137.83528)"
+   id="g5028">
+			
+			<rect
+   x="0"
+   y="0"
+   width="52"
+   height="30"
+   rx="4"
+   fill="#ffffff"
+   stroke="#0078d4"
+   stroke-width="1.5"
+   id="rect5022" />
+			
+			<text
+   x="18"
+   y="18"
+   fill="#1e293b"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5px"
+   font-weight="bold"
+   id="text5026">User</text>
+		</g>
+
+		<!-- Nœud 3 : Forme centrale sélectionnée (API Gateway) avec sélecteur Spotlight actif -->
+		<g
+   transform="translate(134,74)"
+   id="g5050">
+			
+			<!-- Points de redimensionnement de sélection -->
+			
+			
+			
+			
+
+			<rect
+   x="0"
+   y="0"
+   width="76"
+   height="38"
+   rx="5"
+   fill="#fff5f5"
+   stroke="#d32f2f"
+   stroke-width="1.5"
+   id="rect5040" />
+			
+			
+			<text
+   x="15.292189"
+   y="21.951277"
+   fill="#b71c1c"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5px"
+   font-weight="bold"
+   id="text5046">API Gateway</text>
+			
+		</g>
+
+		<!-- Nœud 4 : Microservice cible (Droite) -->
+		<g
+   transform="translate(230,77)"
+   id="g5058">
+			
+			<rect
+   x="0"
+   y="4"
+   width="58"
+   height="30"
+   rx="4"
+   fill="#ffffff"
+   stroke="#0078d4"
+   stroke-width="1.5"
+   id="rect5054" />
+			<text
+   x="29"
+   y="22.5"
+   fill="#1e293b"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8px"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text5056">Backend</text>
+		</g>
+
+		<!-- Badge Spotlight flottant en bas à droite -->
+		<g
+   transform="translate(122,138)"
+   id="g5074">
+			<rect
+   x="0"
+   y="0"
+   width="176"
+   height="44"
+   rx="6"
+   fill="#ffffff"
+   stroke="#0078d4"
+   stroke-width="1.5"
+   filter="drop-shadow(0px 2px 5px rgba(0,0,0,0.15))"
+   id="rect5060" />
+			<rect
+   x="0"
+   y="0"
+   width="176"
+   height="18"
+   rx="6"
+   fill="#e8f2fa"
+   id="rect5062" />
+			<rect
+   x="0"
+   y="12"
+   width="176"
+   height="6"
+   fill="#e8f2fa"
+   id="rect5064" />
+			<text
+   x="8"
+   y="13"
+   fill="#005a9e"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8.5px"
+   font-weight="bold"
+   id="text5066">SPOTLIGHT</text>
+
+			<text
+   x="8"
+   y="32"
+   fill="#334155"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="8px"
+   font-weight="600"
+   id="text5068">Path: Incoming relations</text>
+			<rect
+   x="120"
+   y="23.832153"
+   width="48"
+   height="14"
+   rx="3"
+   fill="#ffebee"
+   id="rect5070" />
+			<text
+   x="144"
+   y="33.5"
+   fill="#d32f2f"
+   font-family="'-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+   font-size="7.5px"
+   font-weight="bold"
+   text-anchor="middle"
+   id="text5072">3 CRITICAL</text>
+		</g>
+	</g>
+</svg>

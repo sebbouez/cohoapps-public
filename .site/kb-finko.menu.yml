@@ -1,0 +1,12 @@
+title: Finko Knowledge base
+items:
+  - page: kb/finko/index.md
+  - page: kb/finko/err-2001-read-file-not-found.md
+  - page: kb/finko/err-2002-read-access-denied.md
+  - page: kb/finko/err-2003-read-invalid-format.md
+  - page: kb/finko/err-2004-read-invalid-password.md
+  - page: kb/finko/err-2009-read-unknown-error.md
+  - page: kb/finko/err-2010-save-access-denied.md
+  - page: kb/finko/err-2011-save-directory-not-found.md
+  - page: kb/finko/err-2012-save-disk-io-error.md
+  - page: kb/finko/err-2019-save-unknown-error.md

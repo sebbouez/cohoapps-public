@@ -1,0 +1,48 @@
+---
+label: Filtre par produit
+description: Filtre déroulant pour les tableaux de la page d'après leur colonne produit.
+category: Produits
+icon: Filter
+body: none
+attributes:
+  label:
+    type: text
+    label: Libellé
+    default: "Filter by product:"
+    prose: true
+  all:
+    type: text
+    label: Libellé « Tous les produits »
+    default: "All products"
+    prose: true
+  column:
+    type: text
+    label: Colonne cible
+    default: products
+    advanced: true
+  id:
+    type: text
+    label: Identifiant de l'élément
+    default: productFilterSelect
+    advanced: true
+  class:
+    type: text
+    label: Classes CSS
+    advanced: true
+preview:
+  layout: chip
+  title: "{label}"
+---
+{%- comment -%}
+  <productfilter /> : filtre les lignes des tableaux de la page d'après leur colonne « Products ».
+  La liste est remplie et le filtre appliqué par script.js.
+{%- endcomment -%}
+{%- assign target = column | default: "products" -%}
+{%- assign caption = label | default: "Filter by product:" -%}
+{%- assign select_id = id | default: "productFilterSelect" -%}
+<div class="doc-table-filter d-flex align-items-center gap-2 mb-3 mt-4{% if class != blank %} {{ class }}{% endif %}" data-filter-column="{{ target }}">
+    <label for="{{ select_id }}" class="form-label mb-0 fw-semibold text-nowrap">{{ caption }}</label>
+    <select id="{{ select_id }}" class="form-select form-select-sm w-auto" data-table-filter="{{ target }}" aria-label="{{ caption }}">
+        <option value="">{{ all | default: "All products" }}</option>
+    </select>
+</div>

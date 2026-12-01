@@ -1,0 +1,12 @@
+title: Introduction to Vista
+items:
+  - page: vista/index.md
+  - page: vista/annotations.md
+  - page: vista/connection-points.md
+  - page: vista/databinding.md
+  - page: vista/display-settings.md
+  - page: vista/macros.md
+  - page: vista/markers.md
+  - page: vista/shape-libraries.md
+  - page: vista/shapes.md
+  - page: vista/spotlight.md

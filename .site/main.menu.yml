@@ -1,0 +1,20 @@
+﻿title: Main menu
+items:
+  - title: Updates
+    page: updates/index.md
+  - title: Dev Center
+    items:
+      - title: Vista
+        page: dev/vista/index.md
+      - title: PowerDocs
+        page: dev/powerdocs/index.md
+      - title: PowerDocs.Cli
+        page: dev/powerdocs-cli/index.md
+      - title: PageFabric
+        page: dev/pagefabric/index.md
+      - title: Coho.UI
+        page: dev/coho-ui/index.md
+  - title: Knowledge base
+    page: kb/index.md
+  - title: Download Center
+    url: https://dlc.coho-apps.dev

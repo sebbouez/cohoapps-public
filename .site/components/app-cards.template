@@ -1,0 +1,18 @@
+---
+label: Grille de produits
+description: Grille présentant les cartes de produits.
+category: Produits
+icon: Apps
+body: components
+children: [app-card]
+preview:
+  title: "{label}"
+---
+{%- comment -%}
+  <app-cards> … des <app-card> … </app-cards> : grille de cartes produit.
+{%- endcomment -%}
+<div class="container-lg mb-5">
+    <div class="row g-4">
+        {{ body | raw }}
+    </div>
+</div>

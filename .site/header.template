@@ -1,0 +1,91 @@
+<nav class="navbar navbar-expand-lg coho-navbar sticky-top">
+    <div class="container-xxl">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ site.url }}">
+            <span class="navbar-title">{{ site.title }}</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Navigation menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-lg-3 mb-lg-0">
+                <li class="nav-item dropdown dropdown-mega">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Solutions</a>
+                    <div class="dropdown-menu mega-menu shadow">
+                        <div class="mega-menu-inner container-xxl">
+                            <div class="mega-menu-card">
+                                <h3 class="mega-menu-title">Documentation production</h3>
+                                <a class="mega-menu-link" href="{{ '/powerdocs/index.md' | url }}">
+                                    <span class="mega-menu-name">PowerDocs</span>
+                                    <span class="mega-menu-desc">Write your markdown documentation using a rich editor on Windows and Linux.</span>
+                                </a>
+                                <a class="mega-menu-link" href="{{ '/vista/index.md' | url }}">
+                                    <span class="mega-menu-name">Vista</span>
+                                    <span class="mega-menu-desc">Annotations, conditional badges and libraries of shapes. A free diagram designer for Windows and Linux.</span>
+                                </a>
+                            </div>
+
+                            <div class="mega-menu-card">
+                                <h3 class="mega-menu-title">At home &amp; more</h3>
+                                <a class="mega-menu-link" href="{{ '/finko/index.md' | url }}">
+                                    <span class="mega-menu-name">Finko</span>
+                                    <span class="mega-menu-desc">Accounts, budgets, investments and reports for personal wealth tracking on Windows and Linux.</span>
+                                </a>
+                                <a class="mega-menu-link" href="{{ '/zunie/index.md' | url }}">
+                                    <span class="mega-menu-name">Zunie</span>
+                                    <span class="mega-menu-desc">Free media player and curated web radio streams inspired by the Zune era, for Windows and Linux.</span>
+                                </a>
+                                <a class="mega-menu-link" href="{{ '/pagefabric/index.md' | url }}">
+                                    <span class="mega-menu-name">PageFabric <small class="text-muted fw-normal">(Legacy)</small></span>
+                                    <span class="mega-menu-desc">Design responsive static websites with drag and drop. Still available for Windows.</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <pwp-menu source="main.menu.yml" variant="navbar" />
+
+            <div class="d-flex align-items-center gap-3 ms-auto">
+                <div class="search-box position-relative">
+                    <input type="search" id="docSearchInput" class="form-control form-control-sm"
+                           placeholder="Search..." autocomplete="off" aria-label="Search"/>
+                    <div id="searchResults" class="search-results-dropdown shadow"></div>
+                </div>
+
+                <div class="dropdown theme-switcher">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center gap-1"
+                            id="themeDropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-circle-half" id="themeActiveIcon"></i>
+                        <span class="d-none d-sm-inline ms-1" id="themeActiveText">Auto</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="themeDropdown">
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-value="light">
+                                <i class="bi bi-sun"></i>
+                                <span>Day</span>
+                                <i class="bi bi-check2 ms-auto d-none checkmark"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-value="dark">
+                                <i class="bi bi-moon-stars"></i>
+                                <span>Night</span>
+                                <i class="bi bi-check2 ms-auto d-none checkmark"></i>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-value="system">
+                                <i class="bi bi-circle-half"></i>
+                                <span>System</span>
+                                <i class="bi bi-check2 ms-auto d-none checkmark"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

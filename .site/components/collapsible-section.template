@@ -1,0 +1,47 @@
+---
+label: Section dépliable
+description: Bloc de contenu repliable avec un titre cliquable et du contenu Markdown.
+category: Mise en page
+icon: ChevronDown
+body: markdown
+bodyLabel: Contenu de la section
+attributes:
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  open:
+    type: bool
+    label: Ouverte par défaut
+    default: false
+  icon:
+    type: text
+    label: Icône Bootstrap (ex. bi-shield-check)
+    advanced: true
+  class:
+    type: text
+    label: Classes CSS
+    advanced: true
+preview:
+  layout: banner
+  title: "{title}"
+  text: "{body}"
+---
+{%- comment -%}
+  <collapsible-section title="Titre" open="false" icon="bi-info-circle">
+    Contenu Markdown…
+  </collapsible-section>
+{%- endcomment -%}
+<details class="doc-collapsible{% if class != blank %} {{ class }}{% endif %}"{% if open == "true" or open == true %} open{% endif %}>
+    <summary class="doc-collapsible-summary">
+        <span class="doc-collapsible-title-wrap">
+            {%- if icon != blank %}<i class="bi {{ icon }} doc-collapsible-icon" aria-hidden="true"></i>{% endif -%}
+            <span class="doc-collapsible-title">{{ title }}</span>
+        </span>
+        <i class="bi bi-chevron-down doc-collapsible-chevron" aria-hidden="true"></i>
+    </summary>
+    <div class="doc-collapsible-body">
+        {{ body | raw }}
+    </div>
+</details>

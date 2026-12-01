@@ -1,0 +1,12 @@
+title: Coho UI Developers Guide
+items:
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/acrylic-contextmenu.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/announcer.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/build-custom-searchprovider.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/getting-started.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/localize-strings.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/masteraccentsplitbutton.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/themedinputbox.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/themedmessagebox.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/themedopenfiledialog.md
+  - page: dev/coho-ui/_v2.0.0.0-alpha3/ThemedSpecialDialogOptions.md

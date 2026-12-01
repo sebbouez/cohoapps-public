@@ -1,0 +1,106 @@
+---
+label: Accueil, barre des univers
+description: Barre d'accès rapide aux catégories de produits (Pro, Maison, Autres) et rappels des engagements Coho.
+category: Mise en page
+icon: Ribbon
+body: none
+attributes:
+  pro-label:
+    type: text
+    label: Titre univers Pro
+    default: Professional
+    prose: true
+  pro-items:
+    type: text
+    label: Produits Pro
+    default: PowerDocs · Vista
+    prose: true
+  pro-url:
+    type: text
+    label: Ancre univers Pro
+    default: "#pro"
+    advanced: true
+  home-label:
+    type: text
+    label: Titre univers Maison
+    default: At home
+    prose: true
+  home-items:
+    type: text
+    label: Produits Maison
+    default: Finko · Zunie
+    prose: true
+  home-url:
+    type: text
+    label: Ancre univers Maison
+    default: "#home"
+    advanced: true
+  other-label:
+    type: text
+    label: Titre autres produits
+    default: Other products
+    prose: true
+  other-items:
+    type: text
+    label: Autres produits
+    default: PageFabric
+    prose: true
+  other-url:
+    type: text
+    label: Ancre autres produits
+    default: "#other"
+    advanced: true
+  pillars:
+    type: text
+    label: Engagements (séparés par des points-virgules)
+    default: 100% free software;Local files, no cloud;Windows & Linux
+    prose: true
+preview:
+  layout: banner
+  title: "{pro-label} · {home-label} · {other-label}"
+  text: "{pillars}"
+---
+{%- comment -%}
+  Barre sous le bandeau principal : liens d'ancrage vers les trois familles de produits
+  et rappel des valeurs fondamentales de Coho Apps.
+{%- endcomment -%}
+{%- assign pillar_list = pillars | default: "100% free software;Local files, no cloud;Windows & Linux" | split: ";" -%}
+<nav class="home-universe-bar" aria-label="Product categories">
+    <div class="container-xl">
+        <div class="home-universe-inner">
+            <div class="home-universe-links">
+                <a class="home-universe-pill home-universe-pro" href="{{ pro_url | default: '#pro' | url }}">
+                    <i class="bi bi-briefcase" aria-hidden="true"></i>
+                    <span>
+                        <strong>{{ pro_label | default: "Professional" }}</strong>
+                        <small>{{ pro_items | default: "PowerDocs · Vista" }}</small>
+                    </span>
+                </a>
+                <a class="home-universe-pill home-universe-home" href="{{ home_url | default: '#home' | url }}">
+                    <i class="bi bi-house-heart" aria-hidden="true"></i>
+                    <span>
+                        <strong>{{ home_label | default: "At home" }}</strong>
+                        <small>{{ home_items | default: "Finko · Zunie" }}</small>
+                    </span>
+                </a>
+                <a class="home-universe-pill home-universe-other" href="{{ other_url | default: '#other' | url }}">
+                    <i class="bi bi-archive" aria-hidden="true"></i>
+                    <span>
+                        <strong>{{ other_label | default: "Other products" }}</strong>
+                        <small>{{ other_items | default: "PageFabric" }}</small>
+                    </span>
+                </a>
+            </div>
+            {%- if pillar_list.size > 0 %}
+            <ul class="home-pillars list-unstyled mb-0">
+                {%- for p in pillar_list -%}
+                {%- assign item = p | strip -%}
+                {%- if item != blank %}
+                <li><i class="bi bi-chevron-right" aria-hidden="true"></i>{{ item }}</li>
+                {%- endif -%}
+                {%- endfor -%}
+            </ul>
+            {%- endif %}
+        </div>
+    </div>
+</nav>

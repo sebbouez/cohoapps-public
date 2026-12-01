@@ -1,0 +1,126 @@
+---
+label: Accueil, vitrine
+description: Grand titre, boutons d'action, capture d'écran et sélecteur de produits pour le haut de la page d'accueil.
+category: Mise en page
+icon: Home
+children: [home-pick]
+body: components
+attributes:
+  kicker:
+    type: text
+    label: Surtitre (pastille en haut)
+    prose: true
+  title:
+    type: text
+    label: Titre
+    required: true
+    prose: true
+  accent:
+    type: text
+    label: Mots en couleur
+    prose: true
+  title-end:
+    type: text
+    label: Fin du titre
+    prose: true
+  description:
+    type: multiline
+    label: Description
+    prose: true
+  cta-text:
+    type: text
+    label: Bouton principal (texte)
+    prose: true
+  cta-url:
+    type: link
+    label: Bouton principal (lien)
+  cta2-text:
+    type: text
+    label: Bouton secondaire (texte)
+    prose: true
+  cta2-url:
+    type: link
+    label: Bouton secondaire (lien)
+  note:
+    type: text
+    label: Ligne sous les boutons
+    prose: true
+  image:
+    type: image
+    label: Capture principale
+  image-alt:
+    type: text
+    label: Texte alternatif de la capture
+    prose: true
+    advanced: true
+  clip:
+    type: image
+    label: Capture de détail (carte flottante)
+  clip-alt:
+    type: text
+    label: Texte alternatif du détail
+    prose: true
+    advanced: true
+  picker-title:
+    type: text
+    label: Titre du sélecteur
+    default: What would you like to do?
+    prose: true
+  picker-cta-text:
+    type: text
+    label: Sélecteur, bouton (texte)
+    prose: true
+  picker-cta-url:
+    type: link
+    label: Sélecteur, bouton (lien)
+preview:
+  layout: banner
+  title: "{title}"
+  text: "{description}"
+  image: "{image}"
+---
+{%- comment -%}
+  Composant d'en-tête principal de la page d'accueil avec titre mis en valeur,
+  double bouton d'action optionnel, capture d'application et sélecteur rapide.
+{%- endcomment -%}
+<section class="home-hero">
+    <div class="container-xl">
+        {%- if kicker != blank %}
+        <div class="home-hero-pill">{{ kicker }}</div>
+        {%- endif %}
+        <h1 class="home-hero-title">{{ title }}{% if accent != blank %} <em>{{ accent }}</em>{% endif %}{% if title_end != blank %} {{ title_end }}{% endif %}</h1>
+        {%- if description != blank %}
+        <p class="home-hero-sub">{{ description }}</p>
+        {%- endif %}
+        {%- if cta_text != blank or cta2_text != blank %}
+        <div class="home-hero-actions">
+            {%- if cta_text != blank %}
+            <a class="home-cta" href="{{ cta_url | url }}">{{ cta_text }}</a>
+            {%- endif %}
+            {%- if cta2_text != blank %}
+            <a class="home-cta home-cta-secondary" href="{{ cta2_url | url }}">{{ cta2_text }}</a>
+            {%- endif %}
+        </div>
+        {%- endif %}
+        {%- if note != blank %}
+        <p class="home-hero-note">{{ note }}</p>
+        {%- endif %}
+        <div class="home-stage">
+            {%- if image != blank %}
+            <div class="home-shot"><img src="{{ image | url }}" alt="{{ image_alt | default: title }}"/></div>
+            {%- endif %}
+            {%- if clip != blank %}
+            <img class="home-clip" src="{{ clip | url }}" alt="{{ clip_alt }}"/>
+            {%- endif %}
+            {%- if body != blank %}
+            <div class="home-picker">
+                <h2>{{ picker_title | default: "What would you like to do?" }}</h2>
+                <div class="home-picks">{{ body | raw }}</div>
+                {%- if picker_cta_text != blank %}
+                <a class="home-cta home-cta-block" href="{{ picker_cta_url | url }}">{{ picker_cta_text }}</a>
+                {%- endif %}
+            </div>
+            {%- endif %}
+        </div>
+    </div>
+</section>
