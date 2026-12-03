@@ -23,9 +23,9 @@ There is no release for Windows at that time.
 
 This table contains all available downloads for this release:
 
-| Type | Specification name |
+| Type | URL |
 |---|---|
-| Debian package | Not available yet |
+| Debian package | https://dlc.coho-apps.dev/details/zunie-26.12.0.0 |
 
 ---
 

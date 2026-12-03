@@ -48,7 +48,8 @@ Zunie brings all your music and videos together in one place. Tell it where your
 
 <plateform type="linux" url="" text="Debian package">
 
-Available soon.
+You can get the latest version of Zunie in the Coho Download Center:  
+[https://dlc.coho-apps.dev/product/zunie](https://dlc.coho-apps.dev/product/zunie)
 
 </plateform>
 
