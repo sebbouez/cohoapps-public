@@ -44,6 +44,31 @@ All of this data is processed and stored strictly locally on your computer. No a
 
 You can clear your Memories data or disable this feature at any time in the application settings.
 
+## Radios
+
+Zunie includes a feature that allows you to listen to radios. To do so, we use public online services.
+
+Neither **Zunie** nor **Coho** collects, tracks, or stores any personal data during this process.  
+
+| Source | URL |
+|---|---|
+| Radio Browser | https://radio-browser.info |
+
+Please note that these external services operate independently and may log search queries along with your IP address in accordance with their respective privacy policies.
+
+
+## Podcasts
+
+Zunie includes a feature that allows you to listen to podcasts. To do so, we use public online services.
+
+Neither **Zunie** nor **Coho** collects, tracks, or stores any personal data during this process.  
+
+| Source | URL |
+|---|---|
+| iTunes | itunes.apple.com |
+
+Please note that these external services operate independently and may log search queries along with your IP address in accordance with their respective privacy policies.
+
 </collapsible-section>
 
 ## On the website
@@ -93,12 +118,13 @@ We do not share personal data with third parties except when technically necessa
 
 
 ---
-Version 3.0. Updated November 29, 2026.
+Version 4.0. Updated December 12, 2026.
 
 ## Document history
 
 | Date | Version | Changes |
 |---|---|---|
+| 2026/12/12 | 4.0 | Added Zunie details for radios and podcasts |
 | 2026/11/29 | 3.0 | Added Zunie section |
 | 2026/08/27 | 2.0 | Detailed all sections |
 | 2026/08/22 | 1.0 | First version |
