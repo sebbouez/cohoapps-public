@@ -46,6 +46,14 @@ Zunie brings all your music and videos together in one place. Tell it where your
 
 <downloadblock downloadcenter-url="https://dlc.coho-apps.dev/product/zunie" languages="FR;EN" license-url="/about/license">
 
+<plateform type="windows" text="Windows Store">
+
+The recommended way to download Zunie on Windows 10 (and later) is to use the Microsoft Store using the link below:
+
+<a href="https://apps.microsoft.com/detail/9N3016KWDDH6" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer"><i class="bi bi-windows me-1"></i>Download from Windows Store</a>
+
+</plateform>
+
 <plateform type="linux" url="" text="Debian package">
 
 You can get the latest version of Zunie in the Coho Download Center:  

@@ -8,7 +8,7 @@ Published in December 2026.
 
 ## Bug fixes
 
-* None.
+* First version of Zunie for Windows.
 
 
 ## Downloads
@@ -17,7 +17,12 @@ This section contains the downloads for this release.
 
 # [Windows](#tab/windows)
 
-There is no release for Windows at that time.
+This table contains all available downloads for this release:
+
+| Type | URL |
+|---|---|
+| Windows Store | [https://apps.microsoft.com/detail/9N3016KWDDH6](https://apps.microsoft.com/detail/9N3016KWDDH6) |
+
 
 # [Linux](#tab/linux)
 
@@ -25,7 +30,7 @@ This table contains all available downloads for this release:
 
 | Type | URL |
 |---|---|
-| Debian package | https://dlc.coho-apps.dev/details/zunie-26.12.0.0 |
+| Debian package | [https://dlc.coho-apps.dev/details/zunie-26.12.0.0](https://dlc.coho-apps.dev/details/zunie-26.12.0.0) |
 
 ---
 
