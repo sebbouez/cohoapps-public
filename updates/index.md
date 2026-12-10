@@ -25,6 +25,7 @@ The publication date is the date of the last release of the build.
 
 | Year | Date | Version | Products |
 |---|---|---|---|
+| 2026 | December 9 | [Version 26.12.1.0](stable/zunie-26.12.1.0.md) | Zunie for Windows|
 | 2026 | December 3 | [Version 26.12.0.0](stable/zunie-26.12.0.0.md) | Zunie for Linux |
 | 2026 | November | [Version 26.11.0.0](stable/v26.11.0.0.md) | Vista for Windows;<br/> Vista for Linux;<br/> PowerDocs for Windows;<br/> PowerDocs for Linux;<br/> Finko for Windows;<br/> Finko for Linux;<br/> |
 | 2026 | October 4 | [Version 26.10.0.0](stable/v26.10.0.0.md) | Vista for Windows;<br/> Vista for Linux;<br/> PowerDocs for Windows;<br/> PowerDocs for Linux;<br/> Finko for Windows;<br/> Finko for Linux;<br/> |
