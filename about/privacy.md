@@ -44,7 +44,7 @@ All of this data is processed and stored strictly locally on your computer. No a
 
 You can clear your Memories data or disable this feature at any time in the application settings.
 
-## Radios
+### Radios
 
 Zunie includes a feature that allows you to listen to radios. To do so, we use public online services.
 
@@ -57,7 +57,7 @@ Neither **Zunie** nor **Coho** collects, tracks, or stores any personal data dur
 Please note that these external services operate independently and may log search queries along with your IP address in accordance with their respective privacy policies.
 
 
-## Podcasts
+### Podcasts
 
 Zunie includes a feature that allows you to listen to podcasts. To do so, we use public online services.
 
