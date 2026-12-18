@@ -19,6 +19,9 @@ items:
       - page: updates/archives/v2022.1.22.0.md
   - title: Public channel
     items:
+      - page: updates/stable/zunie-26.12.2.0.md
+      - page: updates/stable/zunie-26.12.1.0.md
+      - page: updates/stable/zunie-26.12.0.0.md
       - page: updates/stable/v26.11.0.0.md
       - page: updates/stable/v26.10.0.0.md
       - page: updates/stable/v26.9.0.0.md

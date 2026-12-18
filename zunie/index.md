@@ -63,3 +63,8 @@ You can get the latest version of Zunie in the Coho Download Center:
 
 </downloadblock>
 
+
+In loving memory of the Microsoft Zune.  
+Zunie is an unofficial fan-made project created as a tribute to the Zune media player.  
+This application is not affiliated with, authorized, endorsed, or in any way officially connected with Microsoft Corporation.   
+Microsoft, Zune, and related names are trademarks of the Microsoft group of companies.
